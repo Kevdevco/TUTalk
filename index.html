@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When Ownership Expires: The Ethics of Mandatory Software Subscriptions</title>
 <meta name="description" content="A short academic talk on whether it is ethical for dominant software companies to remove the option to buy and make monthly rent the only way in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* 1. Reset */
 *, *::before, *::after { box-sizing: border-box; }
@@ -13,69 +16,86 @@ h1, h2, h3, p, ul, dl, dd, figure, figcaption, blockquote { margin: 0; }
 ul { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; }
 
-/* 2. Tokens — 1920×1080 stage, Helvetica throughout, index.html base palette + semantic accents */
+/* 2. Tokens — 1920×1080 stage, Unified FOLDLINE Editorial System across all 19 slides */
 :root {
-  --paper: #FBFBFA;
-  --ink: #17212B;
-  --ink-soft: #566271;
-  --rule: #D8DDE2;
-  --accent: #1F5F6B;
-  --accent-bright: #5CC0D0;
-  --accent-light: #E2F0F3;
-  --wash: #EEF1F2;
+  --studio-backdrop: #2A2B2E;
+  --atelier-navy: #091322;
+
+  --paper: #FFFFFF;
   --surface: #FFFFFF;
+  --wash: #F6F5F2;
+  --wash-warm: #EFECE6;
+  --ink: #141518;
+  --ink-soft: #5F6167;
+  --ink-muted: #8A8C92;
+  --rule: #E3E1DC;
+  --rule-strong: #D5D2CA;
 
-  /* Semantic UI accents for lockouts, warnings, and fair states */
-  --danger: #C93B3B;
-  --danger-bg: #FDF2F2;
-  --danger-rule: #F0C4C4;
-  --amber: #B4690E;
-  --amber-bg: #FEF8EC;
-  --amber-rule: #F2D6A7;
-  --ok: #1B7A58;
-  --ok-bg: #EAF6F1;
-  --ok-rule: #B5DFCF;
+  --accent: #091322;
+  --accent-light: #F6F5F2;
 
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Understated, cohesive editorial state tones (no rainbow clutter) */
+  --danger: #7A2828;
+  --danger-bg: #F7F2F1;
+  --danger-rule: #DFCECC;
+  --amber: #6B4D32;
+  --amber-bg: #F6F3EE;
+  --amber-rule: #DED5C7;
+  --ok: #264A39;
+  --ok-bg: #F2F5F3;
+  --ok-rule: #CCD8D1;
 
-  --fs-title: 88px;
-  --fs-subtitle: 36px;
-  --fs-h2: 52px;
-  --fs-h3: 30px;
-  --fs-stat: 72px;
-  --fs-body: 24px;
-  --fs-ref: 21px;
-  --fs-chrome: 18px;
+  --font-serif: "Instrument Serif", "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --fs-title: 96px;
+  --fs-subtitle: 26px;
+  --fs-h2: 58px;
+  --fs-h3: 32px;
+  --fs-stat: 68px;
+  --fs-body: 21px;
+  --fs-ref: 19.5px;
+  --fs-chrome: 13px;
 
   --margin-x: 104px;
-  --margin-y: 72px;
-  --gutter: 28px;
-  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --margin-y: 64px;
+  --gutter: 26px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* 3. Base type */
 body {
-  background: var(--paper);
+  background-color: var(--studio-backdrop);
+  background-image: radial-gradient(circle at 14% 36%, #45474C 0%, #2A2B2E 45%, #1B1C1F 100%);
   color: var(--ink);
   font-family: var(--font);
   font-size: var(--fs-body);
-  line-height: 1.4;
+  font-weight: 400;
+  line-height: 1.45;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 h1, h2, h3 {
-  font-family: var(--font);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.028em;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
   text-wrap: balance;
+  color: var(--ink);
 }
 p, li, dd { text-wrap: pretty; }
-a { color: var(--accent); text-underline-offset: 0.18em; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: opacity 180ms ease;
+}
+a:hover { opacity: 0.65; }
+:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; }
 
-/* 4. Stage with architectural dot-grid texture */
+/* 4. Stage — Identical Pure Gallery White Editorial Sheet across ALL 19 slides */
 .stage {
   position: absolute;
   left: 50%; top: 50%;
@@ -83,88 +103,94 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   margin: -540px 0 0 -960px;
   transform: scale(var(--scale, 1));
   background-color: var(--paper);
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(23, 33, 43, 0.07) 1px, transparent 0);
-  background-size: 32px 32px;
   overflow: hidden;
+  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.46);
 }
 
-/* Architectural corner crosshairs on stage */
+/* Identical top & bottom folio hairlines on every slide */
 .stage::before, .stage::after {
   content: "";
   position: absolute;
-  left: 64px; right: 64px;
+  left: var(--margin-x);
+  right: var(--margin-x);
   height: 1px;
-  background: rgba(216, 221, 226, 0.6);
+  background: var(--rule);
   pointer-events: none;
-  z-index: 1;
+  z-index: 4;
 }
-.stage::before { top: 44px; }
-.stage::after { bottom: 72px; }
+.stage::before { top: 38px; }
+.stage::after { bottom: 58px; }
 
-/* 5. Slide container & choreographed transitions */
-.slide {
+/* 5. Slide container — Identical canvas, padding & transition on every slide */
+.slide,
+.slide--hero,
+.slide--dark-audit {
   position: absolute; inset: 0;
   display: flex;
   flex-direction: column;
-  padding: var(--margin-y) var(--margin-x) 88px;
+  padding: var(--margin-y) var(--margin-x) 78px;
+  background: var(--paper);
+  color: var(--ink);
   opacity: 0;
   visibility: hidden;
-  transform: scale(0.975) translateY(22px);
+  transform: translateY(14px);
   transition:
-    opacity 420ms var(--ease-spring),
-    transform 520ms var(--ease-spring),
-    visibility 0s linear 520ms;
+    opacity 460ms var(--ease-spring),
+    transform 560ms var(--ease-spring),
+    visibility 0s linear 560ms;
   z-index: 2;
 }
 .slide.is-active {
   opacity: 1;
   visibility: visible;
-  transform: scale(1) translateY(0);
+  transform: translateY(0);
   transition-delay: 0s;
 }
 
-/* Giant background watermark number per slide */
-.slide__watermark {
+/* Identical Editorial Serif Watermark on every slide (01 through R5) */
+.slide__watermark,
+.slide--hero .slide__watermark {
   position: absolute;
-  top: 36px;
-  right: 96px;
-  font-size: 210px;
-  font-weight: 800;
+  top: 26px;
+  right: var(--margin-x);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 128px;
+  font-weight: 400;
   line-height: 0.85;
-  letter-spacing: -0.05em;
-  color: rgba(23, 33, 43, 0.04);
+  letter-spacing: -0.03em;
+  color: rgba(20, 21, 24, 0.055);
   pointer-events: none;
   user-select: none;
   z-index: 0;
-  transform: translateX(40px);
-  transition: transform 700ms var(--ease-spring);
+  transform: translateY(10px);
+  transition: transform 680ms var(--ease-spring);
 }
 .slide.is-active .slide__watermark {
-  transform: translateX(0);
+  transform: translateY(0);
 }
 
 /* Staggered child animations */
 .anim {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 500ms var(--ease-spring), transform 560ms var(--ease-spring);
+  transform: translateY(16px);
+  transition: opacity 500ms var(--ease-spring), transform 580ms var(--ease-spring);
 }
 .slide.is-active .anim {
   opacity: 1;
   transform: translateY(0);
 }
-.slide.is-active .d-1 { transition-delay: 50ms; }
-.slide.is-active .d-2 { transition-delay: 130ms; }
-.slide.is-active .d-3 { transition-delay: 210ms; }
-.slide.is-active .d-4 { transition-delay: 290ms; }
-.slide.is-active .d-5 { transition-delay: 370ms; }
+.slide.is-active .d-1 { transition-delay: 40ms; }
+.slide.is-active .d-2 { transition-delay: 110ms; }
+.slide.is-active .d-3 { transition-delay: 180ms; }
+.slide.is-active .d-4 { transition-delay: 250ms; }
+.slide.is-active .d-5 { transition-delay: 320ms; }
 
-/* Animated meters, rings, and pulsing beacons */
+/* Animated meters, rings, and subtle indicator dots */
 .meter-fill {
   transform-origin: left center;
   transform: scaleX(0);
-  transition: transform 900ms var(--ease-spring) 280ms;
+  transition: transform 950ms var(--ease-spring) 260ms;
 }
 .slide.is-active .meter-fill {
   transform: scaleX(1);
@@ -172,28 +198,24 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 .ring-anim {
   stroke-dasharray: 377;
   stroke-dashoffset: 377;
-  transition: stroke-dashoffset 1100ms var(--ease-spring) 280ms;
+  transition: stroke-dashoffset 1150ms var(--ease-spring) 260ms;
 }
 .slide.is-active .ring-anim--76 {
-  stroke-dashoffset: 90.5; /* 377 * (1 - 0.76) */
-}
-@keyframes pulse-dot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.35); opacity: 0.55; }
+  stroke-dashoffset: 90.5;
 }
 .beacon {
-  width: 9px;
-  height: 9px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   display: inline-block;
-  animation: pulse-dot 2.2s infinite ease-in-out;
+  background: currentColor;
 }
-.beacon--danger { background: var(--danger); box-shadow: 0 0 0 3px rgba(201, 59, 59, 0.2); }
-.beacon--amber { background: var(--amber); box-shadow: 0 0 0 3px rgba(180, 105, 14, 0.2); }
-.beacon--ok { background: var(--ok); box-shadow: 0 0 0 3px rgba(27, 122, 88, 0.2); }
-.beacon--accent { background: var(--accent-bright); box-shadow: 0 0 0 3px rgba(92, 192, 208, 0.25); }
+.beacon--danger { background: var(--danger); }
+.beacon--amber { background: var(--amber); }
+.beacon--ok { background: var(--ok); }
+.beacon--accent { background: var(--ink); }
 
-/* Slide Header & Sources Footer */
+/* Unified Slide Header ("• KICKER" + Editorial Serif Headline + Uniform Right Metadata Tag) */
 .slide__header {
   position: relative;
   z-index: 2;
@@ -202,93 +224,143 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   align-items: flex-end;
   padding-bottom: 18px;
   margin-bottom: 24px;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
-.slide__kicker {
+.slide__kicker,
+.verdict-frame__kicker,
+.verdict-sub {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  gap: 9px;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 8px;
-  padding: 4px 10px;
-  background: var(--accent-light);
-  border-left: 3px solid var(--accent);
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.slide__kicker::before,
+.verdict-sub::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+  flex-shrink: 0;
 }
 .slide__title {
+  font-family: var(--font-serif);
   font-size: var(--fs-h2);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  color: var(--ink);
 }
+/* Force all top-right header pills to look 100% identical across all slides */
+.slide__header > .pill {
+  background: var(--wash);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+}
+.slide__header > .pill .beacon {
+  display: none;
+}
+
 .slide__sources {
   position: relative;
   z-index: 2;
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--rule);
-  font-size: 18px;
-  color: var(--ink-soft);
+  font-size: 15px;
+  color: var(--ink-muted);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  letter-spacing: 0.01em;
 }
 .slide__sources::before {
   content: "SOURCES";
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 3px 7px;
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  padding: 2px 8px;
   background: var(--wash);
   border: 1px solid var(--rule);
-  color: var(--ink);
+  color: var(--ink-soft);
 }
 .slide__notes { display: none; }
 
-/* Added: key-point strip + marketer's-decision tag (slide density and marketing angle) */
+/* Unified Key-Point Columns + Marketer's Decision Tag */
 .facts {
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 20px;
+  gap: 26px;
+  margin-top: 18px;
 }
 .facts li {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-top: 3px solid var(--accent);
-  padding: 12px 16px;
-  font-size: 20px;
-  line-height: 1.3;
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  padding: 12px 4px 0 0;
+  font-size: 18px;
+  line-height: 1.38;
   color: var(--ink-soft);
 }
-.facts li b { display: block; color: var(--ink); font-size: 22px; margin-bottom: 2px; }
+.facts li b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.facts li b::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+  flex-shrink: 0;
+}
 .mkt-tag {
   position: relative;
   z-index: 2;
   display: flex;
   align-items: center;
   gap: 18px;
-  margin-top: 18px;
-  padding: 12px 20px;
-  background: var(--accent-light);
-  border-left: 6px solid var(--accent);
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.3;
+  margin-top: 16px;
+  padding: 11px 18px;
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--atelier-navy);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ink);
 }
 .mkt-tag__label {
   flex-shrink: 0;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--paper);
-  background: var(--accent);
-  padding: 5px 10px;
+  color: #FFFFFF;
+  background: var(--atelier-navy);
+  padding: 5px 11px;
 }
-.panel--dark .panel__body b { color: var(--paper); }
+
+/* Reusable Layout Grids */
 .cols-4 {
   position: relative;
   z-index: 2;
@@ -297,8 +369,6 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   gap: var(--gutter);
   flex: 1;
 }
-
-/* Reusable Layout Grids */
 .cols-3 {
   position: relative;
   z-index: 2;
@@ -311,112 +381,133 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 .cols-3--compact {
   flex: 0 0 auto;
 }
+.cols-2x2 {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr 1fr;
+  gap: var(--gutter);
+  flex: 1;
+}
+.cols-2x2 .panel__heading { font-size: 40px; }
+.cols-2x2 .panel__body { font-size: 25px; }
 .split-grid {
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: 5.6fr 6.4fr;
-  gap: 32px;
+  gap: 30px;
   flex: 1;
   align-items: stretch;
 }
+.split-grid--even {
+  grid-template-columns: 1fr 1fr;
+}
 
-/* Elevated Architectural Cards */
-.panel {
+/* UNIFIED CARD ARCHITECTURE — Identical crisp white + top charcoal rule across EVERY slide */
+.panel,
+.panel--wash,
+.panel--dark,
+.panel--dashed,
+.slide--dark-audit .panel--dark,
+.finding-card,
+.ledger-panel,
+.ledger-panel--harms {
   background: var(--surface);
-  border: 1.5px solid var(--ink);
-  box-shadow: 6px 6px 0 rgba(23, 33, 43, 0.08);
-  padding: 24px 28px;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
+  box-shadow: none;
+  transition: border-color 220ms ease;
+}
+.panel,
+.panel--wash,
+.panel--dark,
+.panel--dashed,
+.slide--dark-audit .panel--dark {
+  padding: 24px 26px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   position: relative;
-  transition: transform 240ms ease, box-shadow 240ms ease;
 }
-.panel:hover {
-  transform: translateY(-3px);
-  box-shadow: 9px 9px 0 rgba(23, 33, 43, 0.12);
-}
-.panel--wash {
-  background: var(--wash);
-}
-.panel--dark {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-  box-shadow: 6px 6px 0 rgba(31, 95, 107, 0.35);
-}
-.panel--dashed {
-  background: var(--wash);
-  border: 2px dashed var(--accent);
+.panel:hover,
+.finding-card:hover,
+.ledger-panel:hover {
+  border-color: #BDBAB2;
+  border-top-color: var(--ink);
 }
 
-/* Mockup Window / Graphic Canvas inside cards */
-.ui-window {
+/* Unified Mockup / Spec Frames (.ui-window) — Identical Atelier Navy bar + Alabaster body everywhere */
+.ui-window,
+.panel--dark .ui-window {
   background: var(--wash);
   border: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  backdrop-filter: none;
 }
-.panel--dark .ui-window {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.16);
-}
-.ui-window__bar {
-  background: var(--ink);
-  color: var(--paper);
+.ui-window__bar,
+.panel--dark .ui-window__bar,
+.artifact-card .ui-window__bar,
+.artifact-card--dark .ui-window__bar {
+  background: var(--atelier-navy);
+  color: #FFFFFF;
+  border-bottom: 1px solid var(--atelier-navy);
   padding: 8px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-family: var(--font);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-}
-.panel--dark .ui-window__bar {
-  background: rgba(255, 255, 255, 0.1);
 }
 .traffic {
   display: inline-flex;
-  gap: 6px;
+  gap: 5px;
   align-items: center;
 }
 .traffic span {
-  width: 9px;
-  height: 9px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
+  background: rgba(255, 255, 255, 0.34);
 }
-.traffic span:nth-child(1) { background: #E05252; }
-.traffic span:nth-child(2) { background: #E5A93C; }
-.traffic span:nth-child(3) { background: #3BAE76; }
 .ui-window__body {
-  padding: 16px;
+  padding: 14px 15px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-/* Semantic Pills & Tags */
+/* Unified Minimalist Micro-Tags (.pill) */
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  border-radius: 0;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  border: 1px solid var(--rule);
-  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  background: var(--wash);
   color: var(--ink);
   white-space: nowrap;
 }
+.panel > .pill {
+  align-self: flex-start;
+}
 .pill--accent {
-  background: var(--accent-light);
-  border-color: var(--accent);
-  color: var(--accent);
+  background: var(--wash);
+  border-color: var(--rule-strong);
+  color: var(--ink);
 }
 .pill--danger {
   background: var(--danger-bg);
@@ -434,291 +525,269 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   color: var(--ok);
 }
 .pill--dark {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  background: var(--atelier-navy);
+  border-color: var(--atelier-navy);
+  color: #FFFFFF;
 }
 .pill--strike {
   background: var(--wash);
-  color: var(--ink-soft);
+  color: var(--ink-muted);
   text-decoration: line-through;
-  opacity: 0.75;
 }
 
-/* Card Typography */
-.panel__heading {
+/* Unified Card Typography across ALL panels */
+.panel__heading,
+.panel--dark .panel__heading {
+  font-family: var(--font-serif);
   font-size: var(--fs-h3);
-  font-weight: 700;
-  line-height: 1.15;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--ink);
 }
-.panel__stat {
+.panel__stat,
+.panel--dark .panel__stat {
+  font-family: var(--font);
   font-size: var(--fs-stat);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 0.96;
   letter-spacing: -0.04em;
-  color: var(--accent);
+  color: var(--ink);
 }
-.panel--dark .panel__stat {
-  color: var(--accent-bright);
-}
-.panel__body {
+.panel__body,
+.panel--dark .panel__body {
   font-size: var(--fs-body);
-  line-height: 1.4;
+  line-height: 1.44;
   color: var(--ink-soft);
 }
-.panel--dark .panel__body {
-  color: rgba(251, 251, 250, 0.9);
-}
-.panel__body b, .panel__body strong {
+.panel__body b,
+.panel__body strong,
+.panel--dark .panel__body b {
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 
-/* Slide 1: Hero Layout + Dual Software Artifact Showcase */
+/* Slide 1: Unified Gallery White Editorial Layout + Matching Showcase Cards */
 .hero-layout {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 6.2fr 5.8fr;
-  gap: 48px;
+  grid-template-columns: 6fr 6fr;
+  gap: 52px;
   align-items: center;
   flex: 1;
 }
-.hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 14px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 22px;
-}
 .title {
+  font-family: var(--font-serif);
   font-size: var(--fs-title);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.0;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
+  color: var(--ink);
 }
 .title__main, .title__sub { display: block; }
+.title__main {
+  font-style: italic;
+}
 .title__sub {
+  font-family: var(--font);
+  font-style: normal;
   font-size: var(--fs-subtitle);
   font-weight: 400;
   color: var(--ink-soft);
-  margin-top: 22px;
-  letter-spacing: -0.015em;
-  line-height: 1.22;
-  padding-left: 18px;
-  border-left: 4px solid var(--accent);
+  margin-top: 28px;
+  letter-spacing: -0.01em;
+  line-height: 1.36;
+  padding-left: 20px;
+  border-left: 2px solid var(--atelier-navy);
 }
 
-/* Slide 1 Showcase Cards */
+/* Slide 1 Showcase Cards — Identical card construction to .panel */
 .showcase {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 22px;
   align-items: stretch;
 }
-.artifact-card {
+.artifact-card,
+.artifact-card--dark {
   background: var(--surface);
-  border: 2px solid var(--ink);
-  box-shadow: 8px 8px 0 rgba(23, 33, 43, 0.1);
+  color: var(--ink);
+  border: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
-.artifact-card--dark {
-  background: var(--ink);
-  color: var(--paper);
-  box-shadow: 8px 8px 0 var(--accent);
-}
 .artifact-card__body {
-  padding: 22px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   flex: 1;
 }
-.artifact-card__foot {
-  padding: 12px 22px;
+.artifact-card__foot,
+.artifact-card--dark .artifact-card__foot {
+  padding: 12px 20px;
   border-top: 1px solid var(--rule);
-  font-size: 15px;
-  font-weight: 700;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: var(--wash);
+  color: var(--ink);
 }
-.artifact-card--dark .artifact-card__foot {
-  background: rgba(255, 255, 255, 0.06);
-  border-top-color: rgba(255, 255, 255, 0.15);
-  color: var(--accent-bright);
-}
-.file-row {
+.file-row,
+.artifact-card--dark .file-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 9px 12px;
   background: var(--wash);
   border: 1px solid var(--rule);
-  font-size: 14px;
-  font-weight: 600;
-}
-.artifact-card--dark .file-row {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.14);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
 }
 
-.opening {
+/* UNIFIED CALLOUT / VERDICT / OPENING FRAME — Identical Alabaster + Navy Spine across ALL slides */
+.opening,
+.banner,
+.banner--dark,
+.verdict-frame {
   position: relative;
   z-index: 2;
+  background: var(--wash);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--atelier-navy);
+}
+.opening {
   margin-top: auto;
-  background: var(--surface);
-  border: 2px solid var(--ink);
-  border-left: 8px solid var(--accent);
-  box-shadow: 6px 6px 0 rgba(23, 33, 43, 0.08);
-  padding: 22px 32px;
+  padding: 22px 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 40px;
+  gap: 36px;
 }
 .opening__question {
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.018em;
+  color: var(--ink);
 }
 .opening__meta {
   display: flex;
-  gap: 12px;
-  font-size: 16px;
-  font-weight: 700;
+  gap: 10px;
+  font-family: var(--font);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--ink-soft);
   white-space: nowrap;
 }
 .opening__meta span {
   padding: 6px 12px;
-  background: var(--wash);
+  background: var(--surface);
   border: 1px solid var(--rule);
 }
 
-/* Findings Stack with Architectural Icon Badges */
+/* Findings Stack — Identical to .panel + uniform square icon frames */
 .finding-stack {
   display: grid;
   grid-template-rows: 1fr 1fr;
-  gap: 24px;
+  gap: 22px;
 }
 .finding-card {
-  background: var(--surface);
-  border: 1.5px solid var(--ink);
-  box-shadow: 6px 6px 0 rgba(23, 33, 43, 0.08);
   padding: 24px 28px;
   display: grid;
-  grid-template-columns: 84px 1fr;
+  grid-template-columns: 74px 1fr;
   gap: 24px;
   align-items: center;
 }
-.icon-frame {
-  width: 84px;
-  height: 84px;
-  background: var(--accent-light);
-  border: 1.5px solid var(--accent);
+.icon-frame,
+.icon-frame--danger {
+  width: 74px;
+  height: 74px;
+  background: var(--wash);
+  border: 1px solid var(--rule-strong);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent);
+  color: var(--atelier-navy);
   flex-shrink: 0;
 }
-.icon-frame--danger {
-  background: var(--danger-bg);
-  border-color: var(--danger);
-  color: var(--danger);
-}
 .icon-frame svg {
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.6;
   display: block;
 }
 
-/* Callout / Verdict Banner */
-.banner {
-  position: relative;
-  z-index: 2;
-  background: var(--surface);
-  border: 1.5px solid var(--ink);
-  border-left: 8px solid var(--accent);
-  box-shadow: 6px 6px 0 rgba(23, 33, 43, 0.07);
-  padding: 18px 26px;
-  margin-top: 22px;
+/* Unified Banner across Slides 2, 5, 7, 8, 9 */
+.banner,
+.banner--dark {
+  padding: 16px 24px;
+  margin-top: 18px;
   display: flex;
   align-items: center;
   gap: 20px;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.28;
-  letter-spacing: -0.01em;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
-.banner--dark {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-  border-left: 8px solid var(--accent-bright);
-}
-.banner__icon {
-  width: 46px;
-  height: 46px;
-  background: var(--accent-light);
-  border: 1px solid var(--accent);
+.banner__icon,
+.banner--dark .banner__icon {
+  width: 42px;
+  height: 42px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--accent);
-}
-.banner--dark .banner__icon {
-  background: rgba(92, 192, 208, 0.16);
-  border-color: var(--accent-bright);
-  color: var(--accent-bright);
+  color: var(--atelier-navy);
 }
 .banner__icon svg {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.7;
 }
 
-/* Horizontal Meter Rows */
+/* Unified Architectural Meter Rows */
 .meter-row {
   display: grid;
   grid-template-columns: 78px 1fr 82px;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
 }
-.meter-track {
-  height: 12px;
-  background: var(--rule);
-  border: 1px solid rgba(23, 33, 43, 0.12);
+.meter-track,
+.panel--dark .meter-track {
+  height: 6px;
+  background: #E2DFD9;
   overflow: hidden;
 }
-.panel--dark .meter-track {
-  background: rgba(255, 255, 255, 0.14);
-}
-.meter-bar {
+.meter-bar,
+.panel--dark .meter-bar {
   height: 100%;
-  background: var(--accent);
+  background: var(--atelier-navy);
 }
 .meter-bar--danger {
   background: var(--danger);
 }
-.panel--dark .meter-bar {
-  background: var(--accent-bright);
-}
 
-/* Slide 7: Utilitarian Balance Scale & Ledger */
+/* Slide 8: Unified Ledger Panels & Alabaster Item Rows (matching Slide 1 .file-row) */
 .ledger-grid {
   position: relative;
   z-index: 2;
@@ -728,16 +797,9 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   flex: 1;
 }
 .ledger-panel {
-  background: var(--surface);
-  border: 1.5px solid var(--ink);
-  box-shadow: 6px 6px 0 rgba(23, 33, 43, 0.08);
-  padding: 24px 30px;
+  padding: 24px 28px;
   display: flex;
   flex-direction: column;
-}
-.ledger-panel--harms {
-  background: #FCF7F7;
-  border-color: var(--ink);
 }
 .ledger-head {
   display: flex;
@@ -745,7 +807,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   justify-content: space-between;
   padding-bottom: 14px;
   margin-bottom: 14px;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 .ledger-list {
   display: flex;
@@ -753,139 +815,278 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   gap: 10px;
 }
 .ledger-item {
-  background: var(--paper);
+  background: var(--wash);
   border: 1px solid var(--rule);
-  padding: 12px 16px;
+  padding: 11px 14px;
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 23px;
-  font-weight: 500;
+  font-size: 20.5px;
+  font-weight: 400;
+  color: var(--ink);
 }
 .ledger-mark {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 20px;
+  font-weight: 500;
+  font-size: 17px;
   background: var(--ok-bg);
-  border: 1px solid var(--ok);
+  border: 1px solid var(--ok-rule);
   color: var(--ok);
   flex-shrink: 0;
 }
 .ledger-mark--harm {
   background: var(--danger-bg);
-  border-color: var(--danger);
+  border-color: var(--danger-rule);
   color: var(--danger);
 }
 
-/* Slide 9: Verdict Hero Frame */
+/* Slide 10: Unified Verdict Frame */
 .verdict-frame {
-  position: relative;
-  z-index: 2;
-  background: var(--ink);
-  color: var(--paper);
-  border: 2px solid var(--ink);
-  border-left: 10px solid var(--accent-bright);
-  box-shadow: 8px 8px 0 rgba(31, 95, 107, 0.3);
-  padding: 30px 40px;
-  margin-bottom: 24px;
+  padding: 26px 34px;
+  margin-bottom: 22px;
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 36px;
   align-items: center;
 }
 .verdict-frame__kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent-bright);
   margin-bottom: 10px;
 }
 .verdict-frame__title {
-  font-size: 44px;
-  font-weight: 700;
-  line-height: 1.12;
-  color: var(--paper);
+  font-family: var(--font-serif);
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  color: var(--ink);
 }
 .verdict-sub {
   position: relative;
   z-index: 2;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
   margin-bottom: 14px;
 }
 
-/* Slides 10–14: References */
+/* Slide 7: Live demo QR */
+.qr-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+  flex: 1;
+}
+.qr-card {
+  margin: 0;
+  align-items: center;
+  padding: 26px 26px 20px;
+}
+.qr-card__img {
+  display: block;
+  width: 600px;
+  height: 600px;
+  image-rendering: pixelated;
+}
+.qr-card__url {
+  font-family: var(--font);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+.qr-side { display: flex; flex-direction: column; gap: 24px; }
+.qr-steps { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 0; }
+.qr-steps li { font-size: 24px; }
+.qr-steps li b { font-size: 15px; }
+.qr-side .banner, .qr-side .mkt-tag { margin-top: 0; }
+
+/* Slides 15–19: References inside Unified Top-Ruled Editorial Panel */
 .refs {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
+  padding: 6px 26px;
 }
 .refs__item {
-  background: var(--surface);
-  border: 1px solid var(--ink);
-  border-left: 5px solid var(--accent);
-  box-shadow: 4px 4px 0 rgba(23, 33, 43, 0.05);
-  padding: 15px 24px 15px 56px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 15px 8px 15px 40px;
   text-indent: -32px;
   font-size: var(--fs-ref);
-  line-height: 1.4;
+  line-height: 1.44;
+  color: var(--ink-soft);
 }
-.refs__doi { overflow-wrap: anywhere; font-weight: 600; }
+.refs__item:last-child {
+  border-bottom: 0;
+}
+.refs__item i {
+  font-family: var(--font-serif);
+  font-size: 1.12em;
+  color: var(--ink);
+}
+.refs__doi {
+  overflow-wrap: anywhere;
+  font-weight: 400;
+  color: var(--ink);
+}
 .nowrap { white-space: nowrap; }
 
-/* 6. Chrome (identical functional controls to index.html) */
-.progress { position: fixed; top: 0; left: 0; z-index: 60; width: 0; height: 4px; background: var(--accent); transition: width 220ms ease; }
-.chrome { position: absolute; left: var(--margin-x); right: var(--margin-x); bottom: 26px; z-index: 10; display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-chrome); font-weight: 600; color: var(--ink-soft); }
+/* 6. Chrome — Identical across ALL 19 slides */
+.progress {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 60;
+  width: 0;
+  height: 2px;
+  background: var(--atelier-navy);
+  transition: width 240ms ease;
+}
+.chrome {
+  position: absolute;
+  left: var(--margin-x);
+  right: var(--margin-x);
+  bottom: 22px;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font);
+  font-size: var(--fs-chrome);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
 .chrome__title.is-off { visibility: hidden; }
 .chrome__nav { display: none; gap: 8px; }
-.chrome__btn { min-width: 44px; min-height: 44px; padding: 0 16px; background: var(--surface); border: 1px solid var(--ink); cursor: pointer; font-weight: 700; }
-.hint { position: fixed; left: 0; right: 0; bottom: 10px; z-index: 20; text-align: center; font-size: 14px; font-weight: 600; color: var(--ink-soft); pointer-events: none; transition: opacity 400ms ease; }
+.chrome__btn {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hint {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: 12px;
+  z-index: 20;
+  text-align: center;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
 .hint.is-gone { opacity: 0; }
-.blank { position: fixed; inset: 0; z-index: 50; background: var(--paper); opacity: 0; visibility: hidden; }
+.blank { position: fixed; inset: 0; z-index: 50; background: #141518; opacity: 0; visibility: hidden; }
 .blank.is-on { opacity: 1; visibility: visible; }
-.help { position: fixed; right: 32px; bottom: 56px; z-index: 35; width: min(420px, calc(100vw - 64px)); padding: 24px 28px; background: var(--surface); border: 2px solid var(--ink); box-shadow: 8px 8px 0 rgba(23, 33, 43, 0.15); font-size: 16px; }
-.help__title { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
-.help__list { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; }
-.help__list dt { font-weight: 700; }
+.help {
+  position: fixed;
+  right: 32px; bottom: 56px;
+  z-index: 35;
+  width: min(420px, calc(100vw - 64px));
+  padding: 26px 30px;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  font-size: 15px;
+}
+.help__title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+.help__list { display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; }
+.help__list dt { font-weight: 600; color: var(--ink); font-size: 13px; letter-spacing: 0.04em; }
 .help__list dd { color: var(--ink-soft); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* 7. Overview */
-.overview { position: fixed; inset: 0; z-index: 40; overflow: auto; padding: 48px; background: var(--paper); }
-.overview__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 40px 32px; }
+.overview {
+  position: fixed; inset: 0;
+  z-index: 40;
+  overflow: auto;
+  padding: 52px;
+  background: var(--studio-backdrop);
+}
+.overview__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 38px 28px; }
 .overview__btn { display: block; width: 100%; padding: 0; background: none; border: 0; text-align: left; cursor: pointer; }
-.overview__thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 2px solid var(--rule); background: var(--paper); }
-.overview__btn[aria-current="true"] .overview__thumb { border-color: var(--accent); outline: 2px solid var(--accent); }
+.overview__thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: var(--paper);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+.overview__btn:hover .overview__thumb {
+  border-color: rgba(255, 255, 255, 0.7);
+  transform: translateY(-2px);
+}
+.overview__btn[aria-current="true"] .overview__thumb {
+  border-color: #FFFFFF;
+  outline: 2px solid #FFFFFF;
+}
 .overview__frame { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; transform: scale(var(--thumb-scale, 0.2)); }
 .overview__frame .slide { opacity: 1; visibility: visible; transform: none; transition: none; }
 .overview__frame .anim { opacity: 1; transform: none; transition: none; }
 .overview__frame .meter-fill { transform: scaleX(1); transition: none; }
 .overview__frame .ring-anim--76 { stroke-dashoffset: 90.5; transition: none; }
-.overview__num { display: block; margin-top: 8px; font-size: 18px; color: var(--ink-soft); }
-.overview__btn[aria-current="true"] .overview__num { font-weight: 700; color: var(--ink); }
+.overview__num {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+.overview__btn[aria-current="true"] .overview__num { font-weight: 600; color: #FFFFFF; }
 
 /* 8. Speaker notes */
-.notes { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 34vh; overflow: auto; padding: 20px 32px 24px; background: var(--wash); border-top: 2px solid var(--ink); font-size: 20px; line-height: 1.5; }
+.notes {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 30;
+  max-height: 34vh;
+  overflow: auto;
+  padding: 22px 36px 26px;
+  background: var(--wash);
+  border-top: 1px solid var(--ink);
+  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.18);
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink);
+}
 .notes__body { max-width: 90ch; }
 
 /* 9. Print: one slide per landscape page */
 @media print {
   @page { size: 1920px 1080px; margin: 0; }
   html, body { height: auto; overflow: visible; background: var(--paper); transform: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .stage { position: static; width: 1920px; height: auto; margin: 0; transform: none; }
+  .stage { position: static; width: 1920px; height: auto; margin: 0; transform: none; box-shadow: none; }
   .slide { position: relative; inset: auto; width: 1920px; height: 1080px; opacity: 1; visibility: visible; transition: none; break-after: page; break-inside: avoid; }
   .slide:last-of-type { break-after: auto; }
   .anim { opacity: 1; transform: none; }
@@ -897,26 +1098,28 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 /* 10. Small and portrait screens */
 @media screen and (max-width: 719px) {
   :root {
-    --fs-title: clamp(36px, 10vw, 52px);
-    --fs-subtitle: clamp(20px, 5.5vw, 28px);
-    --fs-h2: clamp(26px, 7vw, 36px);
-    --fs-h3: clamp(22px, 5.5vw, 28px);
-    --fs-stat: clamp(44px, 11vw, 64px);
-    --fs-body: clamp(17px, 4.5vw, 20px);
+    --fs-title: clamp(44px, 12vw, 64px);
+    --fs-subtitle: clamp(18px, 4.8vw, 24px);
+    --fs-h2: clamp(32px, 8vw, 44px);
+    --fs-h3: clamp(24px, 6vw, 30px);
+    --fs-stat: clamp(44px, 11vw, 60px);
+    --fs-body: clamp(16px, 4.3vw, 19px);
     --fs-ref: 15px;
     --margin-x: 20px;
     --margin-y: 28px;
   }
-  .stage { position: fixed; inset: 0; width: auto; height: auto; margin: 0; transform: none; }
+  .stage { position: fixed; inset: 0; width: auto; height: auto; margin: 0; transform: none; box-shadow: none; }
   .slide { overflow-y: auto; padding-bottom: 96px; }
   .slide__watermark { display: none; }
-  .hero-layout, .showcase, .cols-3, .split-grid, .ledger-grid, .opening, .finding-stack, .verdict-frame { display: block; }
+  .hero-layout, .showcase, .cols-3, .cols-2x2, .cols-4, .split-grid, .qr-layout, .ledger-grid, .opening, .finding-stack, .verdict-frame { display: block; }
   .artifact-card, .panel, .finding-card, .ledger-panel { margin-bottom: 16px; }
-  .opening__question { font-size: 22px; margin-bottom: 16px; }
+  .opening__question { font-size: 26px; margin-bottom: 14px; }
   .opening__meta { flex-wrap: wrap; }
   .verdict-frame { padding: 24px; }
-  .verdict-frame__title { font-size: 28px; }
-  .refs__item { padding: 14px 16px 14px 36px; text-indent: -20px; }
+  .verdict-frame__title { font-size: 30px; }
+  .refs { padding: 4px 16px; }
+  .qr-card__img { width: 100%; height: auto; max-width: 420px; }
+  .refs__item { padding: 14px 4px 14px 28px; text-indent: -20px; }
   .chrome { left: 0; right: 0; bottom: 0; padding: 8px 16px; background: var(--paper); border-top: 1px solid var(--rule); }
   .chrome__title { display: none; }
   .chrome__nav { display: flex; }
@@ -940,7 +1143,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   <!-- ============================================================
        SLIDE 1: HERO + SOFTWARE ARTIFACT SHOWCASE
        ============================================================ -->
-  <section class="slide" id="slide-1" aria-label="Slide 1 of 15">
+  <section class="slide slide--hero" id="slide-1" aria-label="Slide 1 of 19">
     <span class="slide__watermark" aria-hidden="true">01</span>
     <div class="hero-layout">
       <div class="anim d-1">
@@ -961,16 +1164,16 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           <div class="artifact-card__body">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span class="pill pill--ok"><span class="beacon beacon--ok"></span> Unlocked</span>
-              <span style="font-size:13px;font-weight:700;color:var(--ink-soft);">BUY ONCE</span>
+              <span style="font-size:11px;font-weight:600;letter-spacing:0.12em;color:var(--ink-soft);">BUY ONCE</span>
             </div>
-            <div style="padding:18px;background:var(--ok-bg);border:1px solid var(--ok-rule);display:flex;align-items:center;gap:16px;">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="flex-shrink:0;">
-                <rect x="6" y="8" width="36" height="32" rx="3" fill="#FFFFFF" stroke="#1B7A58" stroke-width="2.5"/>
-                <path d="M16 24L22 30L33 18" stroke="#1B7A58" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <div style="padding:16px;background:var(--ok-bg);border:1px solid var(--ok-rule);display:flex;align-items:center;gap:14px;">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none" style="flex-shrink:0;">
+                <rect x="6" y="8" width="36" height="32" rx="1" fill="#FFFFFF" stroke="#295943" stroke-width="1.8"/>
+                <path d="M16 24L22 30L33 18" stroke="#295943" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
               </svg>
               <div>
-                <div style="font-size:16px;font-weight:700;color:var(--ink);">Permanent Local Copy</div>
-                <div style="font-size:13px;color:var(--ink-soft);">Runs offline · No recurring toll</div>
+                <div style="font-family:var(--font-serif);font-size:22px;line-height:1.1;color:var(--ink);">Permanent Local Copy</div>
+                <div style="font-size:12.5px;color:var(--ink-soft);margin-top:2px;">Runs offline · No recurring toll</div>
               </div>
             </div>
             <div class="file-row">
@@ -990,32 +1193,32 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 
         <!-- Artifact 2: Mandatory Subscription Lockout -->
         <div class="artifact-card artifact-card--dark">
-          <div class="ui-window__bar" style="background:rgba(201,59,59,0.28);border-bottom:1px solid rgba(201,59,59,0.5);">
+          <div class="ui-window__bar">
             <span class="traffic"><span></span><span></span><span></span></span>
             <span>Cloud_Lease_Auth.app</span>
           </div>
           <div class="artifact-card__body">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span class="pill pill--danger"><span class="beacon beacon--danger"></span> Access Revoked</span>
-              <span style="font-size:13px;font-weight:700;color:var(--accent-bright);">RENT ONLY</span>
+              <span style="font-size:11px;font-weight:600;letter-spacing:0.12em;color:var(--ink-soft);">RENT ONLY</span>
             </div>
-            <div style="padding:18px;background:rgba(201,59,59,0.14);border:1px solid rgba(201,59,59,0.45);display:flex;align-items:center;gap:16px;">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="flex-shrink:0;">
-                <rect x="10" y="22" width="28" height="20" rx="3" fill="#C93B3B"/>
-                <path d="M16 22V15C16 10.5 32 10.5 32 15V22" stroke="#FBFBFA" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="24" cy="32" r="3" fill="#FBFBFA"/>
+            <div style="padding:16px;background:var(--danger-bg);border:1px solid var(--danger-rule);display:flex;align-items:center;gap:14px;">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none" style="flex-shrink:0;">
+                <rect x="10" y="22" width="28" height="20" rx="1" fill="#FFFFFF" stroke="#7A2828" stroke-width="1.8"/>
+                <path d="M16 22V15C16 10.5 32 10.5 32 15V22" stroke="#7A2828" stroke-width="2.2" stroke-linecap="square"/>
+                <circle cx="24" cy="32" r="2.5" fill="#7A2828"/>
               </svg>
               <div>
-                <div style="font-size:16px;font-weight:700;color:#FBFBFA;">Subscription Expired</div>
-                <div style="font-size:13px;color:rgba(251,251,250,0.72);">Buy option removed · Renew to open</div>
+                <div style="font-family:var(--font-serif);font-size:22px;line-height:1.1;color:var(--ink);">Subscription Expired</div>
+                <div style="font-size:12.5px;color:var(--ink-soft);margin-top:2px;">Buy option removed · Renew to open</div>
               </div>
             </div>
             <div class="file-row">
-              <span style="color:rgba(251,251,250,0.65);">Project_Archive.psd</span>
+              <span>Project_Archive.psd</span>
               <span class="pill pill--danger">Locked ✕</span>
             </div>
             <div class="file-row">
-              <span style="color:rgba(251,251,250,0.65);">Thesis_Draft.docx</span>
+              <span>Thesis_Draft.docx</span>
               <span class="pill pill--amber">Read-Only !</span>
             </div>
           </div>
@@ -1031,13 +1234,13 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
       <p class="opening__question">Is it ethical to remove the option to buy and make monthly rent the only way in?</p>
       <p class="opening__meta"><span>Kevin Shaji Kulathunkal</span> <span>Marketing Ethics &amp; Society</span> <span>07-11-26</span></p>
     </div>
-    <aside class="slide__notes">Imagine you buy a hammer. Ten years later the shop calls you. “Keep paying us every month, or the hammer stops working. And so does your access to everything you built with it.” (Pause. Let them react.) You would call that absurd. Yet for the software many of us study with and earn a living with, that is now the standard deal. So my question today is simple. Is it ethical for dominant software companies to take away the option to buy, and make monthly rent the only way in?</aside>
+    <aside class="slide__notes">Imagine you buy a hammer. Ten years later the shop calls you. “Keep paying us every month, or the hammer stops working. And so does your access to everything you built with it.” (Pause. Let them react.) You would call that absurd. Yet for the software many of us study with and earn a living with, that is now the standard deal. So my question today is simple. Is it ethical for dominant software companies to take away the option to buy, and make monthly rent the only way in? Here is the route. I will show what happens when the payments stop, walk through the evidence on control, lock-in and cancellation, test the practice against two ethical frameworks, answer the strongest objections, and finish with what a fair deal would look like.</aside>
   </section>
 
   <!-- ============================================================
        SLIDE 2: THE MARKETING ANGLE — SUBSCRIPTION-ONLY AS A MARKETING DECISION
        ============================================================ -->
-  <section class="slide" id="slide-2" aria-label="Slide 2 of 15">
+  <section class="slide" id="slide-2" aria-label="Slide 2 of 19">
     <span class="slide__watermark" aria-hidden="true">02</span>
     <header class="slide__header anim d-1">
       <div>
@@ -1069,7 +1272,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
       <div class="panel panel--dark anim d-4">
         <span class="pill pill--danger">4 · Exit design</span>
         <h3 class="panel__heading">Engineer the cancel flow</h3>
-        <p class="panel__body"><b style="color:var(--accent-bright);">76%</b> of 642 subscription sites and apps used at least one dark pattern (FTC, 2024).</p>
+        <p class="panel__body"><b>Nearly 76%</b> of 642 subscription sites and apps used at least one possible dark pattern (FTC, 2024).</p>
         <p class="panel__body" style="margin-top:auto;padding-top:14px;border-top:1px solid var(--rule);font-size:20px;"><b>Is a harder exit still free choice?</b></p>
       </div>
     </div>
@@ -1084,13 +1287,13 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     </div>
 
     <p class="slide__sources anim d-5">Sources: Vigliarolo (2025); Einav et al. (2025); ACCC (2025); FTC (2024)</p>
-    <aside class="slide__notes">Before the evidence, one point about why this is a marketing ethics question. Going subscription-only is not just an engineering or accounting choice. It is a set of marketing decisions. Pricing: the one-time price is retired, and rent replaces it. Retention: file formats and learned skill tie users in, and cancellation friction roughly doubles what sellers earn. Messaging: customers are told to pay more or cancel, and cheaper plans can be kept out of sight. And exit design: the cancel flow is built, not accidental. So the question for this class is where legitimate persuasion ends and manipulation begins.</aside>
+    <aside class="slide__notes">Before the evidence, one point about why this is a marketing ethics question. You could call subscription-only a business-model choice, something for accountants and engineers. But look at what it actually changes for the customer: the price, how the offer is framed, and how hard it is to leave. Those are exactly the things marketers own. So it is a set of marketing decisions. Pricing: the one-time price is retired, and rent replaces it. Retention: file formats and learned skill tie users in, and cancellation friction roughly doubles what sellers earn. Messaging: customers are told to pay more or cancel, and cheaper plans can be kept out of sight. And exit design: the cancel flow is built, not accidental. Somebody designed every screen of it. So the question for this class is where legitimate persuasion ends and manipulation begins. Keep these four levers in mind, because each piece of evidence that follows maps onto one of them.</aside>
   </section>
 
   <!-- ============================================================
        SLIDE 3: THE PROBLEM — SIMULATED LOCKOUT INTERFACES
        ============================================================ -->
-  <section class="slide" id="slide-3" aria-label="Slide 3 of 15">
+  <section class="slide" id="slide-3" aria-label="Slide 3 of 19">
     <span class="slide__watermark" aria-hidden="true">03</span>
     <header class="slide__header anim d-1">
       <div>
@@ -1110,23 +1313,23 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           </div>
           <div class="ui-window__body">
             <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--danger-bg);border:1px solid var(--danger-rule);">
-              <span style="font-size:13px;font-weight:700;color:var(--danger);display:flex;align-items:center;gap:8px;">
+              <span style="font-size:11.5px;font-weight:600;letter-spacing:0.1em;color:var(--danger);display:flex;align-items:center;gap:8px;">
                 <span class="beacon beacon--danger"></span> BILLING ENDED
               </span>
               <span class="pill pill--danger">Apps Disabled</span>
             </div>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
               <div style="padding:10px 6px;background:var(--surface);border:1px solid var(--rule);">
-                <div style="font-size:15px;font-weight:700;">Ps</div>
-                <div style="font-size:11px;color:var(--danger);font-weight:700;">LOCKED</div>
+                <div style="font-family:var(--font-serif);font-size:20px;">Ps</div>
+                <div style="font-size:10px;letter-spacing:0.1em;color:var(--danger);font-weight:600;">LOCKED</div>
               </div>
               <div style="padding:10px 6px;background:var(--surface);border:1px solid var(--rule);">
-                <div style="font-size:15px;font-weight:700;">Ai</div>
-                <div style="font-size:11px;color:var(--danger);font-weight:700;">LOCKED</div>
+                <div style="font-family:var(--font-serif);font-size:20px;">Ai</div>
+                <div style="font-size:10px;letter-spacing:0.1em;color:var(--danger);font-weight:600;">LOCKED</div>
               </div>
               <div style="padding:10px 6px;background:var(--surface);border:1px solid var(--rule);">
-                <div style="font-size:15px;font-weight:700;">Id</div>
-                <div style="font-size:11px;color:var(--danger);font-weight:700;">LOCKED</div>
+                <div style="font-family:var(--font-serif);font-size:20px;">Id</div>
+                <div style="font-size:10px;letter-spacing:0.1em;color:var(--danger);font-weight:600;">LOCKED</div>
               </div>
             </div>
           </div>
@@ -1143,18 +1346,18 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
             <span>Document.docx · Unlicensed Product</span>
           </div>
           <div class="ui-window__body">
-            <div style="padding:8px 12px;background:var(--amber-bg);border:1px solid var(--amber-rule);font-size:12px;font-weight:700;color:var(--amber);display:flex;align-items:center;justify-content:space-between;">
+            <div style="padding:8px 12px;background:var(--amber-bg);border:1px solid var(--amber-rule);font-size:11px;font-weight:600;letter-spacing:0.08em;color:var(--amber);display:flex;align-items:center;justify-content:space-between;">
               <span>! REDUCED FUNCTIONALITY MODE</span>
               <span>READ ONLY</span>
             </div>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-              <div style="padding:12px 8px;background:var(--ok-bg);border:1px solid var(--ok-rule);text-align:center;font-size:13px;font-weight:700;color:var(--ok);">
+              <div style="padding:12px 8px;background:var(--ok-bg);border:1px solid var(--ok-rule);text-align:center;font-size:12px;font-weight:600;color:var(--ok);">
                 View File ✓
               </div>
-              <div style="padding:12px 8px;background:var(--surface);border:1px dashed var(--danger);text-align:center;font-size:13px;font-weight:700;color:var(--danger); opacity:0.85;">
+              <div style="padding:12px 8px;background:var(--surface);border:1px dashed var(--danger-rule);text-align:center;font-size:12px;font-weight:600;color:var(--danger);">
                 Edit Text ✕
               </div>
-              <div style="padding:12px 8px;background:var(--surface);border:1px dashed var(--danger);text-align:center;font-size:13px;font-weight:700;color:var(--danger); opacity:0.85;">
+              <div style="padding:12px 8px;background:var(--surface);border:1px dashed var(--danger-rule);text-align:center;font-size:12px;font-weight:600;color:var(--danger);">
                 Save Work ✕
               </div>
             </div>
@@ -1164,28 +1367,28 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
         <p class="panel__body">Apps drop into “reduced functionality mode”. You can view your documents, but not edit or save them.</p>
       </div>
 
-      <!-- Card 3: $840 Cumulative Rent Escalator -->
+      <!-- Card 3: $840 a year, cumulative at today's price -->
       <div class="panel panel--dark anim d-4">
         <div class="ui-window" aria-hidden="true">
           <div class="ui-window__bar">
-            <span>Perpetual Rent Escalator</span>
-            <span style="color:var(--accent-bright);">$69.99 / MO</span>
+            <span>Cumulative Rent at Today’s Price</span>
+            <span style="color:rgba(255,255,255,0.75);">$69.99 / MO</span>
           </div>
           <div class="ui-window__body">
             <div class="meter-row">
               <span>Year 1</span>
-              <div class="meter-track"><div class="meter-bar meter-fill" style="width:16%;"></div></div>
+              <div class="meter-track"><div class="meter-bar meter-fill" style="width:10%;"></div></div>
               <span style="text-align:right;">$840</span>
             </div>
             <div class="meter-row">
               <span>Year 5</span>
-              <div class="meter-track"><div class="meter-bar meter-fill" style="width:55%;"></div></div>
+              <div class="meter-track"><div class="meter-bar meter-fill" style="width:50%;"></div></div>
               <span style="text-align:right;">$4,200</span>
             </div>
             <div class="meter-row">
               <span>Year 10</span>
               <div class="meter-track"><div class="meter-bar meter-fill" style="width:100%;"></div></div>
-              <span style="text-align:right;color:var(--accent-bright);">$8,400+</span>
+              <span style="text-align:right;color:var(--ink);font-weight:600;">$8,400</span>
             </div>
           </div>
         </div>
@@ -1196,18 +1399,18 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 
     <ul class="facts anim d-4" style="--n:3;">
       <li><b>Adobe, since 2013</b>Every new version of Photoshop, Illustrator and InDesign is subscription-only (Adobe, n.d.).</li>
-      <li><b>Microsoft 365</b>After a lapse, apps drop to view-only: no editing, no saving (Microsoft, n.d.).</li>
+      <li><b>Microsoft 365</b>After a lapse, apps drop to view-only: no editing, no saving (Microsoft, n.d.-b).</li>
       <li><b>2025 price move</b>Creative Cloud Pro rose from US$59.99 to US$69.99 a month in the US (Vigliarolo, 2025).</li>
     </ul>
     <p class="mkt-tag anim d-4"><span class="mkt-tag__label">Marketer’s decision</span><span>Pricing: removing the buy option is a pricing-strategy choice, and the higher rent arrives as the default.</span></p>
-    <p class="slide__sources anim d-5">Sources: Adobe (n.d.); Microsoft (n.d.); Vigliarolo (2025)</p>
-    <aside class="slide__notes">Here is what that rent looks like. Since 2013, every new version of Adobe’s professional tools, Photoshop, Illustrator and InDesign, has been subscription-only. Stop paying, and the apps stop working at the end of your billing period. Your files are still on your disk. The tool that opens them properly is gone. With Microsoft 365, the apps drop into what Microsoft calls “reduced functionality mode”. You can look at your own documents. You cannot edit them or save them. And the price? In the United States, Creative Cloud Pro went to about seventy dollars a month in 2025. That is roughly eight hundred and forty dollars a year, every year, with no finish line.</aside>
+    <p class="slide__sources anim d-5">Sources: Adobe (n.d.); Microsoft (n.d.-b); Vigliarolo (2025)</p>
+    <aside class="slide__notes">Here is what that rent looks like. Since 2013, every new version of Adobe’s professional tools, Photoshop, Illustrator and InDesign, has been subscription-only. Stop paying, and the apps stop working at the end of your billing period. Your files are still on your disk. The tool that opens them properly is gone. With Microsoft 365, the apps drop into what Microsoft calls “reduced functionality mode”. You can look at your own documents. You cannot edit them or save them. And the price? In the United States, Creative Cloud Pro went to about seventy dollars a month in 2025. That is roughly eight hundred and forty dollars a year, every year, with no finish line. Over ten years at today’s price, that is eight thousand four hundred dollars, and the last price change went up, not down. And at the end of those ten years you do not own a product. You own the right to keep paying.</aside>
   </section>
 
   <!-- ============================================================
        SLIDE 4: EVIDENCE 1 — CONTROL TETHER & OWNERSHIP SPECTRUM
        ============================================================ -->
-  <section class="slide" id="slide-4" aria-label="Slide 4 of 15">
+  <section class="slide" id="slide-4" aria-label="Slide 4 of 19">
     <span class="slide__watermark" aria-hidden="true">04</span>
     <header class="slide__header anim d-1">
       <div>
@@ -1225,8 +1428,8 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
             <span class="pill pill--dark">Consumer Testimony</span>
             <span class="pill pill--amber">Affordance Misalignment</span>
           </div>
-          <p style="font-size:62px;font-weight:700;line-height:1.04;letter-spacing:-0.03em;">“Kind of mine, kind of not.”</p>
-          <p style="margin-top:16px;font-size:24px;color:var(--ink-soft);">How consumers describe their digital possessions (Mardon et al., 2023)</p>
+          <p style="font-family:var(--font-serif);font-style:italic;font-size:74px;font-weight:400;line-height:0.98;letter-spacing:-0.02em;color:var(--ink);">“Kind of mine, kind of not.”</p>
+          <p style="margin-top:16px;font-size:21px;color:var(--ink-soft);">How consumers describe their digital possessions (Mardon et al., 2023)</p>
         </div>
 
         <!-- Visual Asset: Remote Vendor Control Architecture -->
@@ -1238,19 +1441,19 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           <div class="ui-window__body" style="gap:14px;">
             <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;">
               <div style="padding:12px;background:var(--wash);border:1px solid var(--rule);text-align:center;">
-                <div style="font-size:12px;font-weight:700;color:var(--ink-soft);">USER WORKSTATION</div>
-                <div style="font-size:16px;font-weight:700;margin-top:4px;">Pays Monthly Fee</div>
+                <div style="font-size:10.5px;font-weight:600;letter-spacing:0.12em;color:var(--ink-soft);">USER WORKSTATION</div>
+                <div style="font-family:var(--font-serif);font-size:22px;margin-top:4px;color:var(--ink);">Pays Monthly Fee</div>
               </div>
               <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
                 <span class="pill pill--danger">DRM &amp; Terms</span>
-                <span style="font-size:18px;font-weight:700;color:var(--danger);">⟵ ⟶</span>
+                <span style="font-size:16px;font-weight:400;color:var(--danger);">⟵ ⟶</span>
               </div>
-              <div style="padding:12px;background:var(--ink);color:var(--paper);text-align:center;">
-                <div style="font-size:12px;font-weight:700;color:var(--accent-bright);">VENDOR SERVER</div>
-                <div style="font-size:16px;font-weight:700;margin-top:4px;">Sets Price &amp; Access</div>
+              <div style="padding:12px;background:var(--atelier-navy);color:#FFFFFF;text-align:center;">
+                <div style="font-size:10.5px;font-weight:600;letter-spacing:0.12em;color:rgba(255,255,255,0.68);">VENDOR SERVER</div>
+                <div style="font-family:var(--font-serif);font-size:22px;margin-top:4px;">Sets Price &amp; Access</div>
               </div>
             </div>
-            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink-soft);padding-top:4px;border-top:1px dashed var(--rule);">
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:0.08em;color:var(--ink-soft);padding-top:6px;border-top:1px solid var(--rule);">
               <span>PSYCHOLOGICAL OWNERSHIP: ERODED</span>
               <span style="color:var(--danger);">CONTROL: HELD BY SELLER</span>
             </div>
@@ -1306,13 +1509,13 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     </ul>
     <p class="mkt-tag anim d-4"><span class="mkt-tag__label">Marketer’s decision</span><span>Positioning: customers are invited to feel they own what the seller still controls.</span></p>
     <p class="slide__sources anim d-5">Sources: Mardon et al. (2023); Perzanowski (2022); Peck &amp; Luangrath (2023)</p>
-    <aside class="slide__notes">I want to argue that this is not just a new price tag. It is a transfer of power. The legal scholar Aaron Perzanowski shows how licence terms and software locks let companies keep control of products long after we have paid for them. Consumer researchers hear the same thing from users. Mardon and colleagues interviewed people about their digital possessions, and the title of their study says it all: “Kind of mine, kind of not.” Why does that matter? Because research on psychological ownership finds that the feeling of “mine” grows out of control. In a subscription, control sits with the provider. They decide the price, the features, and whether the door opens tomorrow.</aside>
+    <aside class="slide__notes">I want to argue that this is not just a new price tag. It is a transfer of power. The legal scholar Aaron Perzanowski shows how licence terms and software locks let companies keep control of products long after we have paid for them. Consumer researchers hear the same thing from users. Mardon and colleagues interviewed people about their digital possessions, and the title of their study says it all: “Kind of mine, kind of not.” Why does that matter? Because research on psychological ownership finds that the feeling of “mine” grows out of control. In a subscription, control sits with the provider. They decide the price, the features, and whether the door opens tomorrow. Think about what that means in practice. You can spend three years building a portfolio in a tool you never owned. The work is yours. The ability to open it properly is not.</aside>
   </section>
 
   <!-- ============================================================
        SLIDE 5: EVIDENCE 2 — SWITCHING WALLS & NETWORK LOCK-IN
        ============================================================ -->
-  <section class="slide" id="slide-5" aria-label="Slide 5 of 15">
+  <section class="slide" id="slide-5" aria-label="Slide 5 of 19">
     <span class="slide__watermark" aria-hidden="true">05</span>
     <header class="slide__header anim d-1">
       <div>
@@ -1333,13 +1536,13 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           <div class="ui-window__body">
             <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;">
               <div style="padding:8px;background:var(--surface);border:1px solid var(--rule);">
-                <div style="font-size:11px;font-weight:700;color:var(--ink-soft);">HARDWARE</div>
-                <div style="font-size:14px;font-weight:700;">Lens Mount</div>
+                <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;color:var(--ink-soft);">HARDWARE</div>
+                <div style="font-family:var(--font-serif);font-size:18px;margin-top:2px;">Lens Mount</div>
               </div>
               <span class="pill pill--accent">≈</span>
-              <div style="padding:8px;background:var(--surface);border:1px solid var(--accent);">
-                <div style="font-size:11px;font-weight:700;color:var(--accent);">SOFTWARE</div>
-                <div style="font-size:14px;font-weight:700;">File Format</div>
+              <div style="padding:8px;background:var(--surface);border:1px solid var(--ink);">
+                <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;color:var(--ink);">SOFTWARE</div>
+                <div style="font-family:var(--font-serif);font-size:18px;margin-top:2px;">File Format</div>
               </div>
             </div>
           </div>
@@ -1352,7 +1555,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
       <div class="panel anim d-3">
         <div class="ui-window" aria-hidden="true">
           <div class="ui-window__bar">
-            <span>Consumer Welfare Simulation</span>
+            <span>Camera Market Simulation</span>
             <span>Shared Standard</span>
           </div>
           <div class="ui-window__body">
@@ -1363,13 +1566,13 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
             </div>
             <div class="meter-row">
               <span>Shared</span>
-              <div class="meter-track"><div class="meter-bar meter-fill" style="width:100%;background:var(--ok);"></div></div>
+              <div class="meter-track"><div class="meter-bar meter-fill" style="width:100%;"></div></div>
               <span style="text-align:right;color:var(--ok);">+12% Gain</span>
             </div>
           </div>
         </div>
-        <p class="panel__stat" style="color:var(--ok);">+12%</p>
-        <p class="panel__body">The gain in consumer surplus if a shared standard replaced proprietary ones (Huang, 2022).</p>
+        <p class="panel__stat">+12%</p>
+        <p class="panel__body">In the camera market, the gain in consumer surplus if a shared standard replaced proprietary ones (Huang, 2022).</p>
       </div>
 
       <!-- Card 3: 2x Cancellation Friction Multiplier -->
@@ -1392,7 +1595,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
             </div>
           </div>
         </div>
-        <p class="panel__stat" style="color:var(--danger);">2×</p>
+        <p class="panel__stat">2×</p>
         <p class="panel__body">Cancellation frictions roughly double what sellers earn from subscribers (Einav et al., 2025).</p>
         <p class="panel__body" style="margin-top:auto;padding-top:14px;border-top:1px solid var(--rule);font-size:20px;"><b>Is lock-in a service, or a trap?</b></p>
       </div>
@@ -1415,55 +1618,58 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     </ul>
     <p class="mkt-tag anim d-4"><span class="mkt-tag__label">Marketer’s decision</span><span>Retention: lock-in is profitable, so building or reducing it is the marketer’s choice.</span></p>
     <p class="slide__sources anim d-5">Sources: Huang (2022); Biglaiser et al. (2022); Einav et al. (2025)</p>
-    <aside class="slide__notes">Someone will say: if you don’t like it, switch. But can you? Huang studied proprietary designs in the camera market, and found that being tied to one brand’s lenses created a switching cost about as large as the price of a new camera. Now swap “lens mount” for “file format”. Add years of learned skill, and clients who only accept industry-standard files. Economists show that in markets like this, nobody leaves, because nobody else has left yet. And that inertia is profitable. Using payment-card data, Einav, Klopack and Mahoney estimate that cancellation frictions roughly double what sellers earn from subscribers.</aside>
+    <aside class="slide__notes">Someone will say: if you don’t like it, switch. But can you? Huang studied proprietary designs in the camera market, and found that being tied to one brand’s lenses created a switching cost about as large as the price of a new camera. In that market, a shared standard would raise consumer surplus by about twelve percent. Now swap “lens mount” for “file format”. Take a freelance designer. Their clients send layered Photoshop and InDesign files and expect the same back. They have spent years learning the shortcuts. Switching means retraining, converting files that may not convert cleanly, and possibly losing clients. Economists show that in markets like this, nobody leaves, because nobody else has left yet. And that inertia is profitable. Using payment-card data, Einav, Klopack and Mahoney estimate that cancellation frictions roughly double what sellers earn from subscribers.</aside>
   </section>
 
   <!-- ============================================================
        SLIDE 6: EVIDENCE 3 — ROACH MOTEL MAZE & LEGAL DOCKETS
        ============================================================ -->
-  <section class="slide" id="slide-6" aria-label="Slide 6 of 15">
+  <section class="slide slide--dark-audit" id="slide-6" aria-label="Slide 6 of 19">
     <span class="slide__watermark" aria-hidden="true">06</span>
     <header class="slide__header anim d-1">
       <div>
         <p class="slide__kicker">Evidence 3 of 3</p>
         <h2 class="slide__title">The exit is hidden by design</h2>
       </div>
-      <span class="pill pill--danger" aria-hidden="true"><span class="beacon beacon--danger"></span> Dark Patterns &amp; Enforcement</span>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a class="pill pill--accent" href="index.html" target="_blank" rel="noopener" style="text-decoration:none;cursor:pointer;">Try the exit yourself →</a>
+        <span class="pill pill--danger" aria-hidden="true"><span class="beacon beacon--danger"></span> Dark Patterns &amp; Enforcement</span>
+      </div>
     </header>
 
     <div class="split-grid">
       <!-- Left: 76% Global Sweep Gauge + Roach Motel Funnel UI -->
       <div class="panel panel--dark anim d-2" style="justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:28px;">
-          <svg width="144" height="144" viewBox="0 0 144 144" aria-hidden="true" style="flex-shrink:0;">
-            <circle cx="72" cy="72" r="60" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="12"/>
-            <circle class="ring-anim ring-anim--76" cx="72" cy="72" r="60" fill="none" stroke="#E05252" stroke-width="12" transform="rotate(-90 72 72)"/>
-            <text x="72" y="68" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#5CC0D0">488 / 642</text>
-            <text x="72" y="86" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="rgba(251,251,250,0.7)">26 COUNTRIES</text>
+          <svg width="136" height="136" viewBox="0 0 144 144" aria-hidden="true" style="flex-shrink:0;">
+            <circle cx="72" cy="72" r="60" fill="none" stroke="#E3E1DC" stroke-width="5"/>
+            <circle class="ring-anim ring-anim--76" cx="72" cy="72" r="60" fill="none" stroke="#091322" stroke-width="5" transform="rotate(-90 72 72)"/>
+            <text x="72" y="68" text-anchor="middle" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.06em" fill="#141518">642 SITES</text>
+            <text x="72" y="86" text-anchor="middle" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="500" letter-spacing="0.12em" fill="#5F6167">26 COUNTRIES</text>
           </svg>
           <div>
-            <span class="pill pill--danger" style="margin-bottom:8px;">Global Regulator Sweep</span>
-            <p class="panel__stat" style="font-size:88px;color:#FBFBFA;">76%</p>
+            <span class="pill pill--danger" style="margin-bottom:10px;">Global Regulator Sweep</span>
+            <p class="panel__stat">76%</p>
           </div>
         </div>
 
-        <p class="panel__body">of 642 subscription sites and apps used at least one dark pattern, in a sweep by regulators from 26 countries (FTC, 2024).</p>
+        <p class="panel__body">Nearly 76% of 642 subscription sites and apps used at least one possible dark pattern, in a sweep by regulators from 26 countries (FTC, 2024).</p>
         <p class="panel__body" style="margin-top:auto;padding-top:14px;border-top:1px solid var(--rule);font-size:20px;"><b>Is a harder exit still free choice?</b></p>
 
         <!-- Visual Asset: The Roach Motel Asymmetric Funnel -->
         <div class="ui-window" aria-hidden="true">
           <div class="ui-window__bar">
             <span>“Roach Motel” Architecture (Sheil et al., 2024)</span>
-            <span style="color:#E05252;">Asymmetric UX</span>
+            <span style="color:rgba(255,255,255,0.75);">Illustrative</span>
           </div>
           <div class="ui-window__body">
-            <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;">
-              <span style="color:#5CC0D0;">ENTRY (SIGN UP)</span>
-              <span class="pill pill--ok">1 Click · 10 Sec ✓</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:600;letter-spacing:0.08em;">
+              <span style="color:var(--ink);">ENTRY (SIGN UP)</span>
+              <span class="pill pill--ok">Quick · one path ✓</span>
             </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;padding-top:6px;border-top:1px solid rgba(255,255,255,0.12);">
-              <span style="color:#E05252;">EXIT (CANCEL)</span>
-              <span class="pill pill--danger">6+ Screens · Early Fee Trap ✕</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:600;letter-spacing:0.08em;padding-top:8px;border-top:1px solid var(--rule);">
+              <span style="color:var(--danger);">EXIT (CANCEL)</span>
+              <span class="pill pill--danger">Many steps · hidden fees ✕</span>
             </div>
           </div>
         </div>
@@ -1515,14 +1721,55 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     </ul>
     <p class="mkt-tag anim d-4"><span class="mkt-tag__label">Marketer’s decision</span><span>Cancellation design: the exit flow is a marketing touchpoint, and making it obstructive is a choice.</span></p>
     <p class="slide__sources anim d-5">Sources: FTC (2024); Sheil et al. (2024); Gray et al. (2024); U.S. Department of Justice (2026); ACCC (2025)</p>
-    <aside class="slide__notes">It gets worse, because the exit is often hidden on purpose. In 2024, regulators from 26 countries checked 642 subscription websites and apps. Nearly 76 percent used at least one dark pattern. Researchers call the hard-to-cancel design the “roach motel”: easy to check in, hard to check out. This is not theory. In March 2026, Adobe agreed to a 150 million dollar settlement with the US Department of Justice over hidden early-termination fees and an obstructive cancellation process. Adobe denies wrongdoing. In Australia, the regulator has taken Microsoft to court. It alleges that 2.7 million customers were told to pay up to 45 percent more or cancel, while a cheaper plan was kept out of sight. (Slow down here. These two cases are your strongest evidence.)</aside>
+    <aside class="slide__notes">It gets worse, because the exit is often hidden on purpose. In 2024, regulators from 26 countries checked 642 subscription websites and apps. Nearly 76 percent used at least one possible dark pattern, and about two thirds used more than one. Researchers call the hard-to-cancel design the “roach motel”: easy to check in, hard to check out. The sign-up and cancel picture on the slide is illustrative, but the pattern is what Sheil and colleagues documented: deliberate barriers on the way out. And this is not theory. In March 2026, Adobe agreed to a 150 million dollar settlement with the US Department of Justice over hidden early-termination fees and an obstructive cancellation process. Adobe denies wrongdoing. In Australia, the regulator has taken Microsoft to court. It alleges that 2.7 million customers were told to pay up to 45 percent more or cancel, while a cheaper plan was kept out of sight. (Slow down here. These two cases are your strongest evidence.)</aside>
   </section>
 
   <!-- ============================================================
-       SLIDE 7: DEONTOLOGY — KANTIAN AUTONOMY GATE PIPELINE
+       SLIDE 7: LIVE DEMO — TRY THE EXIT YOURSELF (QR)
        ============================================================ -->
-  <section class="slide" id="slide-7" aria-label="Slide 7 of 15">
+  <section class="slide" id="slide-7" aria-label="Slide 7 of 19">
     <span class="slide__watermark" aria-hidden="true">07</span>
+    <header class="slide__header anim d-1">
+      <div>
+        <p class="slide__kicker">Live demo</p>
+        <h2 class="slide__title">Try the exit yourself</h2>
+      </div>
+      <span class="pill pill--dark" aria-hidden="true">Scan · About 2 Minutes</span>
+    </header>
+
+    <div class="qr-layout">
+      <figure class="panel qr-card anim d-2">
+        <img class="qr-card__img" width="600" height="600" alt="QR code that opens the Subscription Exit Simulator" src="data:image/png;base64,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AgQI9BRocbYAoIWiMwgQIECAAAECBAgQIECAQD+BJicLAJowOoQAAQIECBAgQIAAAQIECPQSaHOuAKCNo1MIECBAgAABAgQIECBAgEAfgUanCgAaQTqGAAECBAgQIECAAAECBAj0EGh1pgCglaRzCBAgQIAAAQIECBAgQIBAe4FmJwoAmlE6iAABAgQIECBAgAABAgQItBZod54AoJ2lkwgQIECAAAECBAgQIECAQFuBhqcJABpiOooAAQIECBAgQIAAAQIECLQUaHmWAKClprMIECBAgAABAgQIECBAgEA7gaYnCQCacjqMAAECBAgQIECAAAECBAi0Emh7jgCgrafTCBAgQIAAAQIECBAgQIBAG4HGpwgAGoM6jgABAgQIECBAgAABAgQItBBofYYAoLWo8wgQIECAAAECBAgQIECAwHmB5icIAJqTOpAAAQIECBAgQIAAAQIECJwVaH+/AKC9qRMJECBAgAABAgQIECBAgMA5gQ53CwA6oDqSAAECBAgQIECAAAECBAicEehxrwCgh6ozCRAgQIAAAQIECBAgQIDAcYEudwoAurA6lAABAgQIECBAgAABAgQIHBXoc58AoI+rUwkQIECAAAECBAgQIECAwDGBTncJADrBOpYAAQIECBAgQIAAAQIECBwR6HWPAKCXrHMJECBAgAABAgQIECBAgMDnAt3uEAB0o3UwAQIECBAgQIAAAQIECBD4VKDf9QKAfrZOJkCAAAECBAgQIECAAAECnwl0vFoA0BHX0QQIECBAgAABAgQIECBA4BOBntcKAHrqOpsAAQIECBAgQIAAAQIECLwv0PVKAUBX3vuHX6/XixeDEc/A/Sdw/3cj4hJR7zXimXpUI/Opisjb9SOPEe9nmletPWKvj2pUNTf3eIFHz6D3/du19TMw/ulepWLfPgUAfX2dToAAAQIECBAgQIAAAQIE3hPofJUAoDOw4wkQIECAAAECBAgQIECAwDsCva8RAPQWdj4BAgQIECBAgAABAgQIEHgt0P0KAUB3YgUIECBAgAABAgQIECBAgMArgf6fCwD6G6tAgAABAgQIECBAgAABAgSeCwz4VAAwAFkJAgQIECBAgAABAgQIECDwTGDEZwKAEcpqECBAgAABAgQIECBAgACBxwJDPhEADGFWhAABAgQIECBAgAABAgQIPBIY874AYIyzKgQIECBAgAABAgQIECBA4L7AoHcFAIOglSFAgAABAgQIECBAgAABAvcERr0nABglrQ4BAgQIECBAgAABAgQIEPhbYNg7AoBh1AoRIECAAAECBAgQIECAAIE/BcZ9LwAYZ60SAQIECBAgQIAAAQIECBD4LjDwOwHAQGylCBAgQIAAAQIECBAgQIDAV4GRXwsARmqrRYAAAQIECBAgQIAAAQIEfgsM/UoAMJRbMQIECBAgQIAAAQIECBAg8FNg7N8CgLHeqhEgQIAAAQIECBAgQIAAgR8Cg/8UAAwGV44AAQIECBAgQIAAAQIECNwERr8EAKPF1SNAgAABAgQIECBAgAABApfLcAMBwHByBQkQIECAAAECBAgQIECAwHgBAcB4cxUJECBAgAABAgQIECBAoLpAwvwCgAR0JQkQIECAAAECBAgQIECgtkDG9AKADHU1CRAgQIAAAQIECBAgQKCyQMrsAoAUdkUJECBAgAABAgQIECBAoK5AzuQCgBx3VQkQIECAAAECBAgQIECgqkDS3AKAJHhlCRAgQIAAAQIECBAgQKCmQNbUAoAseXUJECBAgAABAgQIECBAoKJA2swCgDR6hQkQIECAAAECBAgQIECgnkDexAKAPHuVCRAgQIAAAQIECBAgQKCaQOK8AoBEfKUJECBAgAABAgQIECBAoJZA5rQCgEz9hNoRcYnwihhnkLDm8iWv1+sl65WJHzHuuY74Xitz7qxd3+pGfHeIGPc983HWEfm1MvcdkTf/7ecs65VpXrV2RN6zFlGzdtVnLXnu1PICgFR+xQkQIECAAAECBAgQIECgjkDupAKAXH/VCRAgQIAAAQIECBAgQKCKQPKcAoDkBShPgAABAgQIECBAgAABAjUEsqcUAGRvQH0CBAgQIECAAAECBAgQqCCQPqMAIH0FGiBAgAABAgQIECBAgACB/QXyJxQA5O9ABwQIECBAgAABAgQIECCwu8AE8wkAJliCFggQIECAAAECBAgQIEBgb4EZphMAzLAFPRAgQIAAAQIECBAgQIDAzgJTzCYAmGINmiBAgAABAgQIECBAgACBfQXmmEwAMMcedEGAAAECBAgQIECAAAECuwpMMpcAYJJFaIMAAQIECBAgQIAAAQIE9hSYZSoBwCyb0AcBAgQIECBAgAABAgQI7CgwzUwCgGlWoRECBAgQIECAAAECBAgQ2E9gnokEAPPsQicECBAgQIAAAQIECBAgsJvARPMIACZahlYIECBAgAABAgQIECBAYC+BmaYRAMy0Db0QIECAAAECBAgQIECAwE4CU80iAJhqHZohQIAAAQIECBAgQIAAgX0E5ppEADDXPnRDgAABAgQIECBAgAABArsITDaHAGCyhWiHAAECBAgQIECAAAECBPYQmG0KAcBsG9EPAQIECBAgQIAAAQIECOwgMN0MAoDpVqIhAgQIECBAgAABAgQIEFhfYL4JBADz7URHBAgQIECAAAECBAgQILC6wIT9CwAmXIqWCBAgQIAAAQIECBAgQGBtgRm7FwDMuBU9ESBAgAABAgQIECBAgMDKAlP2LgCYci2aIkCAAAECBAgQIECAAIF1BebsXAAw5150RYAAAQIECBAgQIAAAQKrCkzatwBg0sVoiwABAgQIECBAgAABAgTWFJi1awHArJvRFwECBAgQIECAAAECBAisKDBtzwKAaVejMQIECBAgQIAAAQIECBBYT2DejgUA8+5GZwQIECBAgAABAgQIECCwmsDE/QoAJl6O1ggQIPCJwPV6vVR8fWLU+tpM74i4ROS8Wjt+cl6m+Sd9tr42ImfXEZH6e6W1o/MIECAwQmDmGgKAmbejNwIECBAgQIAAAQIECBBYSWDqXgUAU69HcwQIECBAgAABAgQIECCwjsDcnQoA5t6P7ggQIECAAAECBAgQIEBgHizTwQAAEABJREFUFYHJ+xQATL4g7REgQIAAAQIECBAgQIDAGgKzdykAmH1D+iNAgAABAgQIECBAgACBFQSm71EAMP2KNEiAAAECBAgQIECAAAEC8wvM36EAYP4d6ZAAAQIECBAgQIAAAQIEZhdYoD8BwAJL0iIBAgQIECBAgAABAgQIzC2wQncCgBW2pEcCBAgQIECAAAECBAgQmFlgid4EAEusSZMECBAgQIAAAQIECBAgMK/AGp0JANbYky4JECBAgAABAgQIECBAYFaBRfoSACyyKG0SIECAAAECBAgQIECAwJwCq3QlAFhlU/okQIAAAQIECBAgQIAAgRkFlulJALDMqjRKgAABAgQIECBAgAABAvMJrNORAGCdXemUAAECBAgQIECAAAECBGYTWKgfAcBCy9IqAQIECBAgQIAAAQIECMwlsFI3AoCVtqVXAgQIECBAgAABAgQIEJhJYKleBABLrUuzBAgQIECAAAECBAgQIDCPwFqdCADW2pduCRAgQIAAAQIECBAgQGAWgcX6EAAstjDtEiBAgAABAgQIECBAgMAcAqt1IQBYbWP6JUCAAAECBAgQIECAAIEZBJbrQQCw3Mo0TIAAAQIECBAgQIAAAQL5Aut1IABYb2c6JkCAAAECBAgQIECAAIFsgQXrCwAWXJqWCRAgQIAAAQIECBAgQCBXYMXqAoAVt6ZnAgQIECBAgAABAgQIEMgUWLK2AGDJtWmaAAECBAgQIECAAAECBPIE1qwsAFhzb7omQIAAAQIECBAgQIAAgSyBResKABZdnLYJECBAgAABAgQIECBAIEdg1aoCgFU3p28CBAgQIECAAAECBAgQyBBYtqYAYNnVaZwAAQIECBAgQIAAAQIExgusW1EAsO7udE6AwAOBiLhE5LwetOTtjgIRObuOyK17vV4vWa+IvNk7Pkovj87yvtV92VzHCyLy9h2RV7sjqaMJEFhdYOH+BQALL0/rBAgQIECAAAECBAgQIDBWYOVqAoCVt6d3AgQIECBAgAABAgQIEBgpsHQtAcDS69M8AQIECBAgQIAAAQIECIwTWLuSAGDt/emeAAECBAgQIECAAAECBEYJLF5HALD4ArVPgAABAgQIECBAgAABAmMEVq8iAFh9g/onQIAAAQIECBAgQIAAgRECy9cQACy/QgMQIECAAAECBAgQIECAQH+B9SsIANbfoQkIECBAgAABAgQIECBAoLfABucLADZYohEIECBAgAABAgQIECBAoK/ADqcLAHbYohkIECBAgAABAgQIECBAoKfAFmcLALZYoyEIECBAgAABAgQIECBAoJ/AHicLAPbYoykIECBAgAABAgQIECBAoJfAJucKADZZpDEIECBAgAABAgQIECBAoI/ALqcKAHbZpDkIECBAgAABAgQIECBAoIfANmcKALZZpUEIECBAgAABAgQIECBAoL3APicKAPbZpUkIECBAgAABAgQIECBAoLXARucJADZaplEIECBAgAABAgQIECBAoK3ATqcJAHbaplkIECBAgAABAgQIECBAoKXAVmcJALZap2EIECBAgAABAgQIECBAoJ3AXicJAPbap2kIECBAgAABAgQIECBAoJXAZucIADZbqHEIECBAgAABAgQIECBAoI3AbqcIAHbbqHkIECBAgAABAgQIECBAoIXAdmcIALZbqYEIECBAgAABAgQIECBA4LzAficIAPbbqYkIECBAgAABAgQIECBA4KzAhvcLADZcqpEIECBAgAABAgQIECBA4JzAjncLAHbcqpkIECBAgAABAgQIECBA4IzAlvcKALZcq6EIECBAgAABAgQIECBA4LjAnncKAPbcq6kIECBAgAABAgQIECBA4KjApvcJADZdrLEIECBAgAABAgQIECBA4JjArncJAHbdrLkIECBAgAABAgQIECBA4IjAtvcIALZd7f3BrtfrxWuswf1NeLenQOYz3nMuZ98XqLrviLhE5LwyzSNyZo7IrXv/6R/zbua+M2uP0VXlq0DmvqvW/urv668C+34tANh3tyYjQIAAAQIECBAgQIAAgU8FNr5eALDxco1GgAABAgQIECBAgAABAp8J7Hy1AGDn7ZqNAAECBAgQIECAAAECBD4R2PpaAcDW6zUcAQIECBAgQIAAAQIECLwvsPeVAoC992s6AgQIECBAgAABAgQIEHhXYPPrBACbL9h4BAgQIECAAAECBAgQIPCewO5XCQB237D5CBAgQIAAAQIECBAgQOAdge2vEQBsv2IDEiBAgAABAgQIECBAgMBrgf2vEADsv2MTEiBAgAABAgQIECBAgMArgQKfCwAKLNmIBAgQIECAAAECBAgQIPBcoMKnAoAKWzYjAQIECBAgQIAAAQIECDwTKPGZAKDEmg1JgAABAgQIECBAgAABAo8FanwiAKixZ1MSIECAAAECBAgQIECAwCOBIu8LAIos2pgECBAgQIAAAQIECBAgcF+gyrsCgCqbNicBAgQIECBAgAABAgQI3BMo854AoMyqDUqAAAECBAgQIECAAAECfwvUeUcAUGfXJiVAgAABAgQIECBAgACBPwUKfS8AKLRsoxIgQIAAAQIECBAgQIDAd4FK3wkAKm3brAQIECBAgAABAgQIECDwVaDU1wKAUus2LAECBAgQIECAAAECBAj8Fqj1lQCg1r5NS4AAAQIECBAgQIAAAQI/BYr9LQAotnDjEiBAgAABAgQIECBAgMAPgWp/CgCqbdy8BAgQIECAAAECBAgQIHATKPcSAJRbuYEJECBAgAABAgQIECBA4HKpZyAAqLdzExMgQIAAAQIECBAgQIBAQQEBQMGlG5kAAQIECBAgQIAAAQLVBSrOLwCouHUzEyBAgAABAgQIECBAoLZAyekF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rzQBAgQIECBAgAABAgRqCZg2U0AAkKmvNgECBAgQIECAAAECBCoJmDVVQACQyq84AQIECBAgQIAAAQIE6giYNFdAAJDrrzoBAgQIECBAgAABAgSqCJgzWUAAkLwA5QkQIECAAAECBAgQIFBDwJTZAgKA7A2oT4AAAQIECBAgQIAAgQoCZkwXEACkr0ADBAgQIECAAAECBAgQ2F/AhPkCAoD8HeiAAAECBAgQIECAAAECuwuYbwIBAcAES9ACAQIECBAgQIAAAQIE9hYw3QwCAoAZtqAHAgQIECBAgAABAgQI7CxgtikEBABTrEETBAgQIECAAAECBAgQ2FfAZHMICADm2IMuCBAgQIAAAQIECBAgsKuAuSYREABMsghtECBAgAABAgQIECBAYE8BU80iIACYZRP6IECAAAECBAgQIECAwI4CZppGQAAwzSo0QoAAAQIECBAgQIAAgf0ETDSPgABgnl3ohAABAgQIECBAgAABArsJmGciAQHARMvQCgECBAgQIECAAAECBPYSMM1MAgKAmbahFwIECBAgQIAAAQIECOwkYJapBAQAU61DMwQIECBAgAABAgQIENhHwCRzCQgA5tqHbggQIECAAAECBAgQILCLgDkmExAATLYQ7RAgQIAAAQIECBAgQGAPAVPMJiAAmG0j+iFAgAABAgQIECBAgMAOAmaYTkAAkLCSiLhE1HslUE9RMiJv19fr9ZL1mgK/WBMRnrXRK4/IMx896yz1ImqaR+TNnfXfkVvdiLy5I/Jqz/Lzpo8xAhH7PmvPBCNqzv3MZMRnAoARymoQIECAAAECBAgQIECgloBpJxQQAEy4FC0RIECAAAECBAgQIEBgbQHdzyggAJhxK3oiQIAAAQIECBAgQIDAygJ6n1JAADDlWjRFgAABAgQIECBAgACBdQV0PqeAAGDOveiKAAECBAgQIECAAAECqwroe1IBAcCki9EWAQIECBAgQIAAAQIE1hTQ9awCAoBZN6MvAgQIECBAgAABAgQIrCig52kFBADTrkZjBAgQIECAAAECBAgQWE9Ax/MKCADm3Y3OCBAgQIAAAQIECBAgsJqAficWEABMvBytESBAgAABAgQIECBAYC0B3c4sIACYeTt6I0CAAAECBAgQIECAwEoCep1aQAAw9Xo0R4AAAQIECBAgQIAAgXUEdDq3gABg7v3ojgABAgQIECBAgAABAqsI6HNyAQHA5AvSHgECBAgQIECAAAECBNYQ0OXsAgKA2TekPwIECBAgQIAAAQIECKwgoMfpBQQA069IgwQIECBAgAABAgQIEJhfQIfzCwgA5t+RDgkQIECAAAECBAgQIDC7gP4WEBAALLAkLRIgQIAAAQIECBAgQGBuAd2tICAAWGFLeiRAgAABAgQIECBAgMDMAnpbQkAAsMSaNEmAAAECBAgQIECAAIF5BXS2hoAAYI096ZIAAQIECBAgQIAAAQKzCuhrEQEBwCKL0iYBAgQIECBAgAABAgTmFNDVKgICgFU2pU8CBAgQIECAAAECBAjMKKCnZQQEAMusSqMECBAgQIAAAQIECBCYT0BH6wgIANbZlU4JECBAgAABAgQIECAwm4B+FhIQACy0LK0SIECAAAECBAgQIEBgLgHdrCQgAFhpW3olQIAAAQIECBAgQIDATAJ6WUpAALDUujRLgAABAgQIECBAgACBeQR0spaAAGCtfemWAAECBAgQIECAAAECswjoYzEBAcBiC9MuAQIECBAgQIAAAQIE5hDQxWoCAoCEjV2v10vFV0RcInJemd4Jj9ivkhE53hGR+oz/Akj4IiLPPGHcXyUjas6d+bsls/avxRf7IqLmcx5Rc24/Y+N/wDPNI/Ke86XnPuGWOff4p3ueigKAeXahEwIECBAgQIAAAQIECCwjoNH1BAQA6+1MxwQIECBAgAABAgQIEMgWUH9BAQHAgkvTMgECBAgQIECAAAECBHIFVF9RQACw4tb0TIAAAQIECBAgQIAAgUwBtZcUEAAsuTZNEyBAgAABAgQIECBAIE9A5TUFBABr7k3XBAgQIECAAAECBAgQyBJQd1EBAcCii9M2AQIECBAgQIAAAQIEcgRUXVVAALDq5vRNgAABAgQIECBAgACBDAE1lxUQACy7Oo0TIECAAAECBAgQIEBgvICK6woIANbdnc4JECBAgAABAgQIECAwWkC9hQUEAAsvT+sECBAgQIAAAQIECBAYK6DaygICgJW3p3cCBAgQIECAAAECBAiMFFBraQEBwNLr0zwBAgQIECBAgAABAgTGCai0toAAYO396Z4AAQIECBAgQIAAAQKjBNRZXEAAsPgCtU+AAAECBAgQIECAAIExAqqsLiAAWH2D+idAgAABAgQIECBAgMAIATWWFxAALL9CAxAgQIAAAQIECBAgQKC/gArrCwgA1t+hCQgQIECAAAECBAgQINBbwPkbCAgANliiEQgQIECAAAECBAgQINBXwOk7CAgAdtiiGQgQIECAAAECBAgQINBTwNlbCAgAtlijIQgQIECAAAECBAgQINBPwMl7CAgA9tijKQgQIECAAAECBAgQINBLwLmbCAgANlmkMQgQIECAAAECBAgQINBHwKm7CAgAdtmkOQgQIECAAAECBAgQINBDwJnbCAgAtlmlQQgQIECAAAECBAgQINBewIn7CAgA9tmlSQgQIECAAAECBAgQINBawHkbCQgANlqmUQgQIECAAAECBAgQINBWwGk7CQgAdtqmWQgQIECAAAECBAgQINBSwFlbCQgAtlqnYQgQIECAAAECBAgQINBOwEl7CQgA9tqnaQgQIECAAAECBAgQINBKwDmbCQgAEhYaEZeIeq/r9XrJeiWs+VfJrJmz60bkPePZs2fV//XQFfsiIu9Zy6SOyJs76xmvXDfzWVO7lkBE3u+WTOnM3y8Reeav5+737/fMfVeuLQCovH2zEyBAgAABAgQIECBA4JGA97cTEABst1IDESBAgAABAgQIECBA4LyAE/YTEADst1MTESBAgAABAgQIECBA4KyA+zcUEABsuFQjESBAgAABAgQIECBA4JyAu3cUEADsuFUzESBAgAABAgQIECBA4IyAe7cUEABsuVZDESBAgAABAgQIECBA4LiAO/cUEADsuVdTESBAgAABAgQIECBA4KiA+zYVEABsulhjESBAgAABAgQIECBA4JiAu3YVEADsullzESBAgAABAgQIECBA4IiAe7YVEABsu1qDESBAgAABAgQIECBA4HMBd+wrIADYd7cmI0C8JMgmAAAQAElEQVSAAAECBAgQIECAwKcCrt9YQACw8XKNRoAAAQIECBAgQIAAgc8EXL2zgABg5+2ajQABAgQIECBAgAABAp8IuHZrAQHA1us1HAECBAgQIECAAAECBN4XcOXeAgKAvfdrOgIECBAgQIAAAQIECLwr4LrNBQQAmy/YeAQIECBAgAABAgQIEHhPwFW7CwgAdt+w+QgQIECAAAECBAgQIPCOgGu2FxAAbL9iAxIgQIAAAQIECBAgQOC1gCv2FxAA7L9jExIgQIAAAQIECBAgQOCVgM8LCAgACizZiAQIECBAgAABAgQIEHgu4NMKAgKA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t7qJ5Gn/7b7NHZG370zzzNoRNc0j8uaOyKud+azNXbtfdxF5+47Iq91PdP6TywYA869GhwQIECBAgAABAgQIlBcAQKChgACgIaajCBAgQIAAAQIECBAg0FLAWQRaCggAWmo6iwABAgQIECBAgAABAu0EnESgqYAAoCmnwwgQIECAAAECBAgQINBKwDkE2goIANp6Oo0AAQIECBAgQIAAAQJtBJxCoLGAAKAxqOMIECBAgAABAgQIECDQQsAZBFoLCABaizqPAAECBAgQIECAAAEC5wWcQKC5gACgOakDCRAgQIAAAQIECBAgcFbA/QTaCwgA2ps6kQABAgQIECBAgAABAucE3E2gg4AAoAOqIwkQIECAAAECBAgQIHBGwL0EeggIAHqoOpMAAQIECBAgQIAAAQLHBdxJoIuAAKALq0MJECBAgAABAgQIECBwVMB9BPoICAD6uDqVAAECBAgQIECAAAECxwTcRaCTgACgE6xjCRAgQIAAAQIECBAgcETAPQR6CQgAesk6lwABAgQIECBAgAABAp8LuINANwEBQDdaBxMgQIAAAQIECBAgQOBTAdcT6CcgAOhn62QCBAgQIECAAAECBAh8JuBqAh0FBAAdcR1NgAABAgQIECBAgACBTwRcS6CngACgp66zCRAgQIAAAQIECBAg8L6AKwl0FRAAdOV1OAECBAgQIECAAAECBN4VcB2BvgICgL6+TidAgAABAgQIECBAgMB7Aq4i0FlAANAZ2PEECBAgQIAAAQIECBB4R8A1BHoLCAB6CzufAAECBAgQIECAAAECrwVcQaC7gACgO7ECBAgQIECAAAECBAgQeCXgcwL9BQQA/Y1VIECAAAECBAgQIECAwHMBnxIYICAAGICsBAECBAgQIECAAAECBJ4J+IzACAEBwAhlNQgQIECAAAECBAgQIPBYwCcEhggIAIYwK0KAAAECBAgQIECAAIFHAt4nMEZAADDGWRUCBAgQIECAAAECBAjcF/AugUECAoBB0MoQIECAAAECBAgQIEDgnoD3CIwSKBsARMQlIud1vV4vFV8ROd4RMern6W6diEh71iLyat/FGPRmRN7cFX+2bzMPWq0yXwQi8p7zL234cpBARN6+bz/jFV8RNc0HPdJ3y0TUNL9er2n/f4O7ixj0ZubvlUEjTlmmbAAw5TY0RYAAAQIECBAgQIBAMQHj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">
+        <figcaption class="qr-card__url">kevdevco.github.io/Subscription-Simulator</figcaption>
+      </figure>
+
+      <div class="qr-side">
+        <ul class="facts qr-steps anim d-3">
+          <li><b>Step 1 · Join</b>Sign up for Creative Cloud Pro or Microsoft 365 in the simulator.</li>
+          <li><b>Step 2 · Leave</b>Now try to cancel. It counts every tap, screen and second.</li>
+          <li><b>Step 3 · X-ray</b>Turn on X-ray to see each dark pattern named, with its source.</li>
+        </ul>
+        <div class="banner banner--dark anim d-4">
+          <div class="banner__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><line x1="9" y1="2" x2="15" y2="2"/>
+            </svg>
+          </div>
+          <p>Signing up takes seconds. Time how long leaving takes.</p>
+        </div>
+        <p class="mkt-tag anim d-4"><span class="mkt-tag__label">Marketer’s decision</span><span>Cancellation design: the exit is a touchpoint, and now you can feel it.</span></p>
+      </div>
+    </div>
+
+    <p class="slide__sources anim d-5">Illustrative simulation, not affiliated with Adobe or Microsoft. Built from U.S. Department of Justice (2026); ACCC (2025); Sheil et al. (2024); Gray et al. (2024)</p>
+    <aside class="slide__notes">Let’s test that. Take out your phones and scan this code. It opens a simulation built from the two cases I just described. Sign up for a plan, then try to cancel it. It counts every tap. (Pause. Give the room about a minute to scan and try it.) Joining took two taps. Look at how many it took you to leave. That gap is not an accident. It is a design decision, and now you have felt it.</aside>
+  </section>
+
+  <!-- ============================================================
+       SLIDE 8: DEONTOLOGY — KANTIAN AUTONOMY GATE PIPELINE
+       ============================================================ -->
+  <section class="slide" id="slide-8" aria-label="Slide 8 of 19">
+    <span class="slide__watermark" aria-hidden="true">08</span>
     <header class="slide__header anim d-1">
       <div>
         <p class="slide__kicker">Lens one · Is the act itself right?</p>
@@ -1550,10 +1797,10 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           </div>
           <div class="ui-window__body">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;">
-              <div style="padding:10px 6px;background:var(--danger-bg);border:1px dashed var(--danger);color:var(--danger);font-size:13px;font-weight:700;text-decoration:line-through;">
+              <div style="padding:10px 6px;background:var(--danger-bg);border:1px dashed var(--danger-rule);color:var(--danger);font-size:12px;font-weight:600;letter-spacing:0.04em;text-decoration:line-through;">
                 Option A: Buy
               </div>
-              <div style="padding:10px 6px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;">
+              <div style="padding:10px 6px;background:var(--atelier-navy);color:#FFFFFF;font-size:12px;font-weight:600;letter-spacing:0.04em;">
                 Option B: Rent Only
               </div>
             </div>
@@ -1572,7 +1819,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           <div class="ui-window__body">
             <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--surface);border:1px solid var(--rule);">
               <span class="pill pill--amber">Cognitive Bias Trap</span>
-              <span style="font-weight:700;color:var(--danger);">→</span>
+              <span style="font-weight:500;color:var(--danger);">→</span>
               <span class="pill pill--danger">Autonomy Violated</span>
             </div>
           </div>
@@ -1590,7 +1837,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           <div class="ui-window__body">
             <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--surface);border:1px solid var(--rule);">
               <span class="pill pill--dark">Asymmetric UI</span>
-              <span style="font-weight:700;color:var(--danger);">→</span>
+              <span style="font-weight:500;color:var(--danger);">→</span>
               <span class="pill pill--danger">Universal Risk</span>
             </div>
           </div>
@@ -1606,14 +1853,14 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     </ul>
     <p class="mkt-tag anim d-4"><span class="mkt-tag__label">Marketer’s decision</span><span>Consent test: if customers fully saw the choice architecture, would they still agree?</span></p>
     <p class="slide__sources anim d-5">Sources: Rawling (2023); Huang (2022); Brenncke (2024); Helberger et al. (2022)</p>
-    <aside class="slide__notes">So how should we judge this? First, deontology: the view that some actions are right or wrong in themselves, whatever they earn. Its best-known rule is Kant’s. Never treat a person merely as a means to your own ends. A subscription you freely choose passes that test. But when a dominant company removes the alternative, leans on its own file formats, and designs the exit to fail, your monthly payment is no longer consent. It is capture. Brenncke names this plainly as exploitation that violates autonomy. And Helberger and colleagues argue that this vulnerability is built into digital markets themselves. Anyone can be caught. So on duty-based grounds the practice fails, however much revenue it brings in.</aside>
+    <aside class="slide__notes">So how should we judge this? First, deontology: the view that some actions are right or wrong in themselves, whatever they earn. Its best-known rule is Kant’s. Never treat a person merely as a means to your own ends. A subscription you freely choose passes that test. But when a dominant company removes the alternative, leans on its own file formats, and designs the exit to fail, your monthly payment is no longer consent. It is capture. Brenncke names this plainly as exploitation that violates autonomy. And Helberger and colleagues argue that this vulnerability is built into digital markets themselves. Anyone can be caught. The obvious objection is that nobody is forced to subscribe, and the terms are disclosed. Two replies. Disclosure is exactly what the Adobe and Microsoft cases alleged was missing. And a choice between paying forever and losing the ability to work on your own files is not the free choice Kant had in mind. So on duty-based grounds the practice fails, however much revenue it brings in.</aside>
   </section>
 
   <!-- ============================================================
-       SLIDE 8: UTILITARIANISM — OUTCOME LEDGER & COEXISTENCE PROOF
+       SLIDE 9: UTILITARIANISM — OUTCOME LEDGER & COEXISTENCE PROOF
        ============================================================ -->
-  <section class="slide" id="slide-8" aria-label="Slide 8 of 15">
-    <span class="slide__watermark" aria-hidden="true">08</span>
+  <section class="slide" id="slide-9" aria-label="Slide 9 of 19">
+    <span class="slide__watermark" aria-hidden="true">09</span>
     <header class="slide__header anim d-1">
       <div>
         <p class="slide__kicker">Lens two · What are the total consequences?</p>
@@ -1661,18 +1908,86 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     <ul class="facts anim d-4" style="--n:3;">
       <li><b>Inertia revenue</b>About half of auto-renewed subscribers kept paying full price, and the extra subscribers did not use the product (Miller et al., 2023).</li>
       <li><b>Fine print is no defence</b>Susceptibility to manipulative design appears across all groups (Zac et al., 2025).</li>
-      <li><b>Coexistence works</b>Microsoft still sells a one-time Office alongside Microsoft 365.</li>
+      <li><b>Coexistence works</b>Microsoft still sells a one-time Office 2024 alongside Microsoft 365 (Microsoft, n.d.-a).</li>
     </ul>
     <p class="mkt-tag anim d-4"><span class="mkt-tag__label">Marketer’s decision</span><span>Net welfare: revenue earned from inertia is a harm, not a benefit, when a purchase option could sit beside the subscription.</span></p>
-    <p class="slide__sources anim d-5">Sources: Chappell et al. (2024); Lindström et al. (2024); Sharma &amp; Sijariya (2024); Miller et al. (2023); Zac et al. (2025)</p>
-    <aside class="slide__notes">Second, utilitarianism, which judges a practice by its total consequences for everyone affected. Let’s be fair. The benefits are real: a lower upfront cost, continuous updates, predictable spending. For a student, a monthly fee beats a huge bill on day one. Now the other column. Payments that never end. Lock-in. And money collected through inertia instead of value. In one large field experiment, about half of auto-renewed subscribers carried on paying full price, and the extra subscribers that auto-renewal produced were not even using the product. Here is the key point. Almost every benefit survives if a purchase option sits beside the subscription. Microsoft still sells a one-time Office. So removing the choice adds harm without adding benefit. The practice fails this test too. If challenged that people should simply read the terms: Zac and colleagues (2025) found susceptibility to manipulative design across all groups.</aside>
+    <p class="slide__sources anim d-5">Sources: Chappell et al. (2024); Lindström et al. (2024); Sharma &amp; Sijariya (2024); Miller et al. (2023); Zac et al. (2025); Microsoft (n.d.-a)</p>
+    <aside class="slide__notes">Second, utilitarianism, which judges a practice by its total consequences for everyone affected. Let’s be fair. The benefits are real: a lower upfront cost, continuous updates, predictable spending. For a student, a monthly fee beats a huge bill on day one. Now the other column. Payments that never end. Lock-in. And money collected through inertia instead of value. In one large field experiment, about half of auto-renewed subscribers carried on paying full price, and the extra subscribers that auto-renewal produced were not even using the product. Here is the key point. Compare two worlds: subscription only, and subscription plus a purchase option. Almost every benefit survives in the second world, and several harms shrink. So removing the choice adds harm without adding benefit. The practice fails this test too. But is that second world realistic?</aside>
   </section>
 
   <!-- ============================================================
-       SLIDE 9: THE BIGGER PICTURE — DIGITAL LANDLORD ARCHITECTURE
+       SLIDE 10: COEXISTENCE — THE ALTERNATIVE ALREADY EXISTS
        ============================================================ -->
-  <section class="slide" id="slide-9" aria-label="Slide 9 of 15">
-    <span class="slide__watermark" aria-hidden="true">09</span>
+  <section class="slide" id="slide-10" aria-label="Slide 10 of 19">
+    <span class="slide__watermark" aria-hidden="true">10</span>
+    <header class="slide__header anim d-1">
+      <div>
+        <p class="slide__kicker">Coexistence in practice</p>
+        <h2 class="slide__title">The alternative already exists</h2>
+      </div>
+      <span class="pill pill--dark" aria-hidden="true">Two Working Models</span>
+    </header>
+
+    <div class="split-grid split-grid--even">
+      <!-- Microsoft: buy and rent side by side -->
+      <div class="panel anim d-2">
+        <div class="ui-window" aria-hidden="true">
+          <div class="ui-window__bar">
+            <span>Microsoft Store · Compare Plans</span>
+            <span style="color:rgba(255,255,255,0.75);">Side by Side</span>
+          </div>
+          <div class="ui-window__body">
+            <div class="file-row"><span>Office Home 2024</span><span class="pill pill--ok">One-time purchase ✓</span></div>
+            <div class="file-row"><span>Microsoft 365 Personal</span><span class="pill">Subscription ✓</span></div>
+          </div>
+        </div>
+        <h3 class="panel__heading">Microsoft: buy or rent, on the same page</h3>
+        <p class="panel__body">Office 2024 is sold as a one-time purchase alongside Microsoft 365 subscriptions (Microsoft, n.d.-a).</p>
+      </div>
+
+      <!-- JetBrains: perpetual fallback licence -->
+      <div class="panel anim d-3">
+        <div class="ui-window" aria-hidden="true">
+          <div class="ui-window__bar">
+            <span>JetBrains · Licence Status</span>
+            <span style="color:rgba(255,255,255,0.75);">Fallback Licence</span>
+          </div>
+          <div class="ui-window__body">
+            <div class="file-row"><span>Months 1–12</span><span class="pill">Subscribed</span></div>
+            <div class="file-row"><span>After 12 consecutive months</span><span class="pill pill--ok">Perpetual fallback ✓</span></div>
+            <div class="file-row"><span>Stop paying</span><span class="pill pill--ok">Keep a working version ✓</span></div>
+          </div>
+        </div>
+        <h3 class="panel__heading">JetBrains: rent that turns into ownership</h3>
+        <p class="panel__body">After 12 consecutive months of payment, customers get a perpetual fallback licence and keep a working version if they stop (JetBrains, 2026).</p>
+      </div>
+    </div>
+
+    <div class="banner banner--dark anim d-4">
+      <div class="banner__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <p>You lose future updates, not your past work. That is the line between a fee and a lease.</p>
+    </div>
+
+    <ul class="facts anim d-4" style="--n:3;">
+      <li><b>What Microsoft shows</b>A dominant firm can run both models side by side.</li>
+      <li><b>What JetBrains shows</b>A subscription can still end in ownership.</li>
+      <li><b>What it means</b>Removing the buy option is a choice, not a commercial necessity.</li>
+    </ul>
+    <p class="mkt-tag anim d-4"><span class="mkt-tag__label">Marketer’s decision</span><span>Pricing: a fallback licence keeps recurring revenue and still respects ownership.</span></p>
+    <p class="slide__sources anim d-5">Sources: Microsoft (n.d.-a); JetBrains (2026)</p>
+    <aside class="slide__notes">It is already on sale. Microsoft, one of the two companies in my examples, still sells Office 2024 as a one-time purchase, on the same store page as Microsoft 365. You pay once, and the desktop apps keep working. JetBrains, which makes professional developer tools, sells by subscription, but with a twist. Pay for twelve consecutive months, and you get a perpetual fallback licence. Stop paying later, and you keep a working version of the software you paid for. You lose future updates, not your past work. That is exactly the line I am drawing: charge for ongoing maintenance, but do not hold the past hostage. So removing the buy option is not a commercial necessity. It is a choice.</aside>
+  </section>
+
+
+  <!-- ============================================================
+       SLIDE 11: THE BIGGER PICTURE — DIGITAL LANDLORD ARCHITECTURE
+       ============================================================ -->
+  <section class="slide" id="slide-11" aria-label="Slide 11 of 19">
+    <span class="slide__watermark" aria-hidden="true">11</span>
     <header class="slide__header anim d-1">
       <div>
         <p class="slide__kicker">The bigger picture</p>
@@ -1692,7 +2007,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           <div class="ui-window__body">
             <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--surface);border:1px solid var(--rule);">
               <span class="pill">Platform Gate</span>
-              <span style="font-weight:700;color:var(--accent);">→</span>
+              <span style="font-weight:500;color:var(--ink);">→</span>
               <span class="pill pill--accent">Recurring Toll</span>
             </div>
           </div>
@@ -1711,7 +2026,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           <div class="ui-window__body">
             <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--surface);border:1px solid var(--rule);">
               <span class="pill">Cloud Capital</span>
-              <span style="font-weight:700;color:var(--danger);">→</span>
+              <span style="font-weight:500;color:var(--danger);">→</span>
               <span class="pill pill--danger">Monthly Rent</span>
             </div>
           </div>
@@ -1730,7 +2045,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           <div class="ui-window__body">
             <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--surface);border:1px solid var(--rule);">
               <span class="pill pill--strike">Feudalism</span>
-              <span style="font-weight:700;color:var(--ink);">→</span>
+              <span style="font-weight:500;color:var(--ink);">→</span>
               <span class="pill pill--dark">Capitalism</span>
             </div>
           </div>
@@ -1750,26 +2065,147 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     </div>
 
     <ul class="facts anim d-4" style="--n:3;">
-      <li><b>Who is hit hardest</b>Freelancers and students, whose tools of trade can only be rented.</li>
+      <li><b>Who is likely hit hardest</b>Freelancers and students rely on industry-standard tools and have least room for a cost that never ends. This is reasoning, not a measured finding.</li>
       <li><b>Scholars disagree on the label</b>Varoufakis says “cloud rent”; Morozov says still capitalism. The concern holds either way.</li>
       <li><b>Takeaway</b>When a tool of work can only be rented, the owner sets the terms.</li>
     </ul>
     <p class="mkt-tag anim d-4"><span class="mkt-tag__label">Marketer’s decision</span><span>Market power: dominant firms set the terms because customers have no comparable alternative.</span></p>
     <p class="slide__sources anim d-5">Sources: Birch &amp; Cochrane (2022); Varoufakis (2023); Morozov (2022)</p>
-    <aside class="slide__notes">Step back, and there is a bigger pattern. Birch and Cochrane describe Big Tech moving towards rentiership: earning from controlling an ecosystem, more than from making better things. Yanis Varoufakis goes further. He calls it cloud rent, paid to digital landlords. Not everyone agrees. Evgeny Morozov argues that “feudalism” is an exaggeration, and that this is simply capitalism doing what it does. I accept that. But whatever we call it, when the tools of your trade can only be rented, the landlord sets the terms. For a freelancer or a student, that makes every harm I have listed weigh more.</aside>
+    <aside class="slide__notes">Step back, and there is a bigger pattern. Birch and Cochrane describe Big Tech moving towards rentiership: earning from controlling an ecosystem, more than from making better things. Yanis Varoufakis goes further. He calls it cloud rent, paid to digital landlords. Not everyone agrees. Evgeny Morozov argues that “feudalism” is an exaggeration, and that this is simply capitalism doing what it does. I accept that. But whatever we call it, when the tools of your trade can only be rented, the landlord sets the terms. I should be honest that no study I found measures who is hit hardest by software subscriptions. But the reasoning is simple. Freelancers and students depend on industry-standard tools and have the least room to absorb a cost that never ends. For them, every harm I have listed weighs more.</aside>
   </section>
 
   <!-- ============================================================
-       SLIDE 10: VERDICT & 3 FAIR SOFTWARE REFORM BLUEPRINTS
+       SLIDE 12: THE STRONGEST OBJECTIONS, ANSWERED
        ============================================================ -->
-  <section class="slide" id="slide-10" aria-label="Slide 10 of 15">
-    <span class="slide__watermark" aria-hidden="true">10</span>
+  <section class="slide" id="slide-12" aria-label="Slide 12 of 19">
+    <span class="slide__watermark" aria-hidden="true">12</span>
+    <header class="slide__header anim d-1">
+      <div>
+        <p class="slide__kicker">Testing the argument</p>
+        <h2 class="slide__title">The strongest objections, answered</h2>
+      </div>
+      <span class="pill pill--dark" aria-hidden="true">Four Objections</span>
+    </header>
+
+    <div class="cols-2x2">
+      <div class="panel anim d-2">
+        <span class="pill pill--amber">Objection 1</span>
+        <h3 class="panel__heading">“There are free alternatives.”</h3>
+        <p class="panel__body"><b>Reply:</b> for a hobbyist, yes. For a freelancer whose clients expect Adobe files, leaving is costly. In the camera market, lock-in cost about a new camera (Huang, 2022), and nobody moves first (Biglaiser et al., 2022).</p>
+      </div>
+      <div class="panel anim d-3">
+        <span class="pill pill--amber">Objection 2</span>
+        <h3 class="panel__heading">“Subscriptions are cheaper for students.”</h3>
+        <p class="panel__body"><b>Reply:</b> a real benefit, and I count it (Lindström et al., 2024). But it does not need the buy option removed. Offer both, and students can still rent.</p>
+      </div>
+      <div class="panel anim d-4">
+        <span class="pill pill--amber">Objection 3</span>
+        <h3 class="panel__heading">“Recurring revenue funds better software.”</h3>
+        <p class="panel__body"><b>Reply:</b> Microsoft sells both models, and JetBrains grants a fallback licence. Recurring revenue and ownership already coexist (Microsoft, n.d.-a; JetBrains, 2026).</p>
+      </div>
+      <div class="panel anim d-4">
+        <span class="pill pill--amber">Objection 4</span>
+        <h3 class="panel__heading">“People should just read the terms.”</h3>
+        <p class="panel__body"><b>Reply:</b> susceptibility to dark patterns appears across all groups (Zac et al., 2025), and friction roughly doubles seller revenue (Einav et al., 2025). That is not informed choice.</p>
+      </div>
+    </div>
+
+    <p class="mkt-tag anim d-4"><span class="mkt-tag__label">Marketer’s decision</span><span>Retention: if customers stay only because leaving is hard, their loyalty has not been earned.</span></p>
+    <p class="slide__sources anim d-5">Sources: Huang (2022); Biglaiser et al. (2022); Lindström et al. (2024); Microsoft (n.d.-a); JetBrains (2026); Zac et al. (2025); Einav et al. (2025)</p>
+    <aside class="slide__notes">An argument is only as good as its answers to the strongest objections, so here are four. First: there are free alternatives. For a hobbyist, true. For a freelancer whose clients expect Adobe files, switching can cost as much as the product itself, and nobody wants to move first. Second: subscriptions are cheaper for students. Yes, and I counted that as a benefit. But it does not require removing the purchase option. Offer both, and the student who wants to rent still can. Third, the strongest one: without guaranteed recurring revenue, firms would invest less and we would all get worse software. My reply is the slide you just saw. Microsoft sells both models, and JetBrains turns a subscription into ownership after a year. Recurring revenue and ownership already coexist. Fourth: people should just read the terms. The evidence says this is not about careless individuals. Zac and colleagues found susceptibility to dark patterns across all groups, and friction roughly doubles seller revenue. A system that profits when people fail to leave is not relying on informed choice.</aside>
+  </section>
+
+
+  <!-- ============================================================
+       SLIDE 13: REGULATION — THE LAW FIXES THE EXIT, NOT OWNERSHIP
+       ============================================================ -->
+  <section class="slide" id="slide-13" aria-label="Slide 13 of 19">
+    <span class="slide__watermark" aria-hidden="true">13</span>
+    <header class="slide__header anim d-1">
+      <div>
+        <p class="slide__kicker">Where the law stands</p>
+        <h2 class="slide__title">The law is fixing the exit, not ownership</h2>
+      </div>
+      <span class="pill pill--dark" aria-hidden="true">Regulatory Gap</span>
+    </header>
+
+    <div class="cols-3">
+      <!-- United States -->
+      <div class="panel anim d-2">
+        <div class="ui-window" aria-hidden="true">
+          <div class="ui-window__bar">
+            <span>United States · FTC</span>
+            <span style="color:rgba(255,255,255,0.75);">Click-to-Cancel</span>
+          </div>
+          <div class="ui-window__body">
+            <div class="file-row"><span>2024</span><span class="pill">Rule adopted</span></div>
+            <div class="file-row"><span>2025</span><span class="pill pill--danger">Vacated: procedural</span></div>
+            <div class="file-row"><span>March 2026</span><span class="pill pill--amber">Rulemaking restarted</span></div>
+          </div>
+        </div>
+        <h3 class="panel__heading">US: click-to-cancel, round two</h3>
+        <p class="panel__body">Struck down on procedural grounds, not on the merits. The FTC began again in March 2026 (Jones Day, 2026).</p>
+      </div>
+
+      <!-- United Kingdom -->
+      <div class="panel anim d-3">
+        <div class="ui-window" aria-hidden="true">
+          <div class="ui-window__bar">
+            <span>United Kingdom · DMCC Act 2024</span>
+            <span style="color:rgba(255,255,255,0.75);">From 1 Jan 2027</span>
+          </div>
+          <div class="ui-window__body">
+            <div class="file-row"><span>Key terms at sign-up</span><span class="pill pill--ok">Required ✓</span></div>
+            <div class="file-row"><span>Renewal reminders</span><span class="pill pill--ok">Required ✓</span></div>
+            <div class="file-row"><span>Online cancellation</span><span class="pill pill--ok">Required ✓</span></div>
+          </div>
+        </div>
+        <h3 class="panel__heading">UK: new subscription rules</h3>
+        <p class="panel__body">From 1 January 2027, new subscriptions are due to need clear terms, renewal reminders and an easy online exit (Garcia &amp; O’Brien, 2026).</p>
+      </div>
+
+      <!-- The gap -->
+      <div class="panel panel--dashed anim d-4">
+        <div class="ui-window" aria-hidden="true">
+          <div class="ui-window__bar">
+            <span>What No Rule Requires</span>
+            <span style="color:rgba(255,255,255,0.75);">The Gap</span>
+          </div>
+          <div class="ui-window__body">
+            <div class="file-row"><span>A purchase option</span><span class="pill pill--danger">Not required ✕</span></div>
+            <div class="file-row"><span>File access after cancelling</span><span class="pill pill--danger">Not required ✕</span></div>
+          </div>
+        </div>
+        <h3 class="panel__heading">The gap</h3>
+        <p class="panel__body">None of the rules I found requires a purchase option, or access to your own files after you stop paying.</p>
+      </div>
+    </div>
+
+    <div class="banner anim d-4">
+      <div class="banner__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="1"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <p>Regulators are making it easier to leave. Nobody is yet asking whether there should be a door marked “buy”.</p>
+    </div>
+
+    <p class="mkt-tag anim d-4"><span class="mkt-tag__label">Marketer’s decision</span><span>Compliance is the floor: a firm can follow every exit rule and still remove the buy option.</span></p>
+    <p class="slide__sources anim d-5">Sources: Jones Day (2026); Garcia &amp; O’Brien (2026)</p>
+    <aside class="slide__notes">Will the law fix this for us? Partly. In the United States, the 2024 click-to-cancel rule was struck down in 2025 on procedural grounds, not on its merits, and in March 2026 the Federal Trade Commission started the process again. In the United Kingdom, a new subscription regime starts on the first of January 2027: clear key terms at sign-up, reminders before renewals, and an easy online way to cancel. That is real progress on the exit. But notice what is missing. None of the rules I found requires a company to offer a purchase option, or to let you open your own files after you stop paying. The law is fixing the way out. It is not asking whether there should be a door marked “buy”. That gap is where ethics has to do the work.</aside>
+  </section>
+
+  <!-- ============================================================
+       SLIDE 14: VERDICT & 3 FAIR SOFTWARE REFORM BLUEPRINTS
+       ============================================================ -->
+  <section class="slide" id="slide-14" aria-label="Slide 14 of 19">
+    <span class="slide__watermark" aria-hidden="true">14</span>
     <div class="verdict-frame anim d-1">
       <div>
         <p class="verdict-frame__kicker"><span class="beacon beacon--accent"></span> Verdict</p>
         <h2 class="verdict-frame__title">Maintenance earns a fee. It does not earn a lifetime lease on someone’s livelihood.</h2>
       </div>
-      <div aria-hidden="true" style="display:flex;flex-direction:column;gap:8px;border-left:1px solid rgba(255,255,255,0.2);padding-left:28px;">
+      <div aria-hidden="true" style="display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--rule-strong);padding-left:28px;">
         <span class="pill pill--ok">Ongoing Service = Fair Fee ✓</span>
         <span class="pill pill--danger">Locked Past Work = Unfair Rent ✕</span>
       </div>
@@ -1787,16 +2223,16 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           </div>
           <div class="ui-window__body">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;">
-              <div style="padding:10px 6px;background:var(--ok-bg);border:1px solid var(--ok);color:var(--ok);font-size:13px;font-weight:700;">
+              <div style="padding:10px 6px;background:var(--ok-bg);border:1px solid var(--ok-rule);color:var(--ok);font-size:12px;font-weight:600;letter-spacing:0.04em;">
                 Buy Perpetual ✓
               </div>
-              <div style="padding:10px 6px;background:var(--accent-light);border:1px solid var(--accent);color:var(--accent);font-size:13px;font-weight:700;">
+              <div style="padding:10px 6px;background:var(--surface);border:1px solid var(--rule-strong);color:var(--ink);font-size:12px;font-weight:600;letter-spacing:0.04em;">
                 Subscribe Cloud ✓
               </div>
             </div>
           </div>
         </div>
-        <p class="panel__body" style="color:var(--ink);font-weight:600;">Keep a purchase option beside the subscription.</p>
+        <p class="panel__body" style="font-family:var(--font-serif);font-size:var(--fs-h3);line-height:1.08;letter-spacing:-0.015em;color:var(--ink);font-weight:400;">Keep a purchase option beside the subscription.</p>
         <p class="panel__body">Why it works: every benefit of subscribing survives, and customers keep a real choice.</p>
       </div>
 
@@ -1808,13 +2244,13 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
             <span>Past Work</span>
           </div>
           <div class="ui-window__body">
-            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--ok-bg);border:1px solid var(--ok);">
-              <span style="font-size:13px;font-weight:700;color:var(--ink);">User_Files.psd / .docx</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--ok-bg);border:1px solid var(--ok-rule);">
+              <span style="font-size:12.5px;font-weight:600;color:var(--ink);">User_Files.psd / .docx</span>
               <span class="pill pill--ok">Open &amp; Edit ✓</span>
             </div>
           </div>
         </div>
-        <p class="panel__body" style="color:var(--ink);font-weight:600;">Keep people’s own files editable after they stop paying.</p>
+        <p class="panel__body" style="font-family:var(--font-serif);font-size:var(--fs-h3);line-height:1.08;letter-spacing:-0.015em;color:var(--ink);font-weight:400;">Keep people’s own files editable after they stop paying.</p>
         <p class="panel__body">Why it works: paying for service is fair; charging for access to your own past work is not.</p>
       </div>
 
@@ -1828,28 +2264,28 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           <div class="ui-window__body">
             <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;">
               <span class="pill pill--ok" style="justify-content:center;padding:10px 6px;">1-Click Join</span>
-              <span style="font-weight:700;color:var(--ok);">=</span>
+              <span style="font-weight:600;color:var(--ok);">=</span>
               <span class="pill pill--ok" style="justify-content:center;padding:10px 6px;">1-Click Cancel</span>
             </div>
           </div>
         </div>
-        <p class="panel__body" style="color:var(--ink);font-weight:600;">Make leaving as easy as joining.</p>
+        <p class="panel__body" style="font-family:var(--font-serif);font-size:var(--fs-h3);line-height:1.08;letter-spacing:-0.015em;color:var(--ink);font-weight:400;">Make leaving as easy as joining.</p>
         <p class="panel__body">Why it works: consent is only real when exit is as easy as entry (Brenncke, 2024).</p>
       </div>
     </div>
 
     <p class="mkt-tag anim d-4"><span class="mkt-tag__label">Marketer’s decision</span><span>For marketers: subscriptions are fine. Removing the buy option, hiding cheaper plans and obstructing exit are the practices to refuse.</span></p>
-    <aside class="slide__notes">Let me be clear about what I am not saying. Subscriptions are not unethical in themselves. Paying for real, ongoing service is fair. What is not fair is removing the door marked “buy”, and then charging rent on a person’s ability to open their own work. So what would fair look like? Three things. One: keep a purchase option beside the subscription. Two: let people open and edit their own files after they stop paying. Three: make leaving as easy as joining. Does delivering updates justify permanent rent? No. Maintenance earns a fee. It does not earn a lifetime lease on someone’s livelihood. (Pause.) When ownership expires, choice expires with it. Thank you.</aside>
+    <aside class="slide__notes">Let me be clear about what I am not saying. Subscriptions are not unethical in themselves. Paying for real, ongoing service is fair. What is not fair is removing the door marked “buy”, and then charging rent on a person’s ability to open their own work. So what would fair look like? Three things. One: keep a purchase option beside the subscription, as Microsoft still does. Two: let people open and edit their own files after they stop paying, or, like JetBrains, let a year of payments earn a working copy. Three: make leaving as easy as joining. The law is starting to require the third. The first two are still a choice, and that makes them a marketing ethics question. Does delivering updates justify permanent rent? No. Maintenance earns a fee. It does not earn a lifetime lease on someone’s livelihood. (Pause.) When ownership expires, choice expires with it. Thank you.</aside>
   </section>
 
   <!-- ============================================================
-       SLIDES 11–15: REFERENCES (1 OF 5 TO 5 OF 5)
+       SLIDES 15–19: REFERENCES (1 OF 5 TO 5 OF 5)
        ============================================================ -->
-  <section class="slide" id="slide-11" aria-label="Slide 11 of 15">
+  <section class="slide" id="slide-15" aria-label="Slide 15 of 19">
     <span class="slide__watermark" aria-hidden="true">R1</span>
     <header class="slide__header anim d-1">
       <h2 class="slide__title">References (1 of 5)</h2>
-      <span class="pill pill--accent" aria-hidden="true">Citations 01–05</span>
+      <span class="pill pill--accent" aria-hidden="true">Citations 01–06</span>
     </header>
     <ul class="refs anim d-2">
       <li class="refs__item">Adobe. (n.d.). <i>Account access after plan cancellation</i>. Retrieved November 10, 2026, from <a class="refs__doi" href="https://helpx.adobe.com/account/individual/subscriptions-and-plans/renewals-and-cancellations/account-access-after-plan-cancellation.html" target="_blank" rel="noopener">https://helpx.adobe.com/account/individual/subscriptions-and-plans/renewals-and-cancellations/account-access-after-plan-cancellation.html</a></li>
@@ -1857,49 +2293,53 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
       <li class="refs__item">Biglaiser, G., Crémer, J., &amp; Veiga, A. (2022). Should I stay or should I go? Migrating away from an incumbent platform. <i>The RAND Journal of Economics, 53</i>(3), <span class="nowrap">453–483</span>. <a class="refs__doi" href="https://doi.org/10.1111/1756-2171.12418" target="_blank" rel="noopener">https://doi.org/10.1111/1756-2171.12418</a></li>
       <li class="refs__item">Birch, K., &amp; Cochrane, D. T. (2022). Big Tech: Four emerging forms of digital rentiership. <i>Science as Culture, 31</i>(1), <span class="nowrap">44–58</span>. <a class="refs__doi" href="https://doi.org/10.1080/09505431.2021.1932794" target="_blank" rel="noopener">https://doi.org/10.1080/09505431.2021.1932794</a></li>
       <li class="refs__item">Brenncke, M. (2024). A theory of exploitation for consumer law: Online choice architectures, dark patterns, and autonomy violations. <i>Journal of Consumer Policy, 47</i>(1), <span class="nowrap">127–164</span>. <a class="refs__doi" href="https://doi.org/10.1007/s10603-023-09554-7" target="_blank" rel="noopener">https://doi.org/10.1007/s10603-023-09554-7</a></li>
+      <li class="refs__item">Chappell, R. Y., Meissner, D., &amp; MacAskill, W. (2024). <i>An introduction to utilitarianism: From theory to practice</i>. Hackett Publishing.</li>
     </ul>
     <aside class="slide__notes"></aside>
   </section>
 
-  <section class="slide" id="slide-12" aria-label="Slide 12 of 15">
+  <section class="slide" id="slide-16" aria-label="Slide 16 of 19">
     <span class="slide__watermark" aria-hidden="true">R2</span>
     <header class="slide__header anim d-1">
       <h2 class="slide__title">References (2 of 5)</h2>
-      <span class="pill pill--accent" aria-hidden="true">Citations 06–10</span>
+      <span class="pill pill--accent" aria-hidden="true">Citations 07–12</span>
     </header>
     <ul class="refs anim d-2">
-      <li class="refs__item">Chappell, R. Y., Meissner, D., &amp; MacAskill, W. (2024). <i>An introduction to utilitarianism: From theory to practice</i>. Hackett Publishing.</li>
       <li class="refs__item">Einav, L., Klopack, B., &amp; Mahoney, N. (2025). Selling subscriptions. <i>American Economic Review, 115</i>(5), <span class="nowrap">1650–1671</span>. <a class="refs__doi" href="https://doi.org/10.1257/aer.20231612" target="_blank" rel="noopener">https://doi.org/10.1257/aer.20231612</a></li>
       <li class="refs__item">Federal Trade Commission. (2024, July 10). <i>FTC, ICPEN, GPEN announce results of review of use of dark patterns affecting subscription services, privacy</i> [Press release]. <a class="refs__doi" href="https://www.ftc.gov/news-events/news/press-releases/2024/07/ftc-icpen-gpen-announce-results-review-use-dark-patterns-affecting-subscription-services-privacy" target="_blank" rel="noopener">https://www.ftc.gov/news-events/news/press-releases/2024/07/ftc-icpen-gpen-announce-results-review-use-dark-patterns-affecting-subscription-services-privacy</a></li>
+      <li class="refs__item">Garcia, M. I., &amp; O’Brien, S. (2026, October 29). <i>New UK subscription rules: What businesses need to do before 1 January 2027</i>. Stephenson Harwood. <a class="refs__doi" href="https://www.stephensonharwood.com/insights/new-uk-subscription-rules-what-businesses-need-to-do-before-1-january-2027/" target="_blank" rel="noopener">https://www.stephensonharwood.com/insights/new-uk-subscription-rules-what-businesses-need-to-do-before-1-january-2027/</a></li>
       <li class="refs__item">Gray, C. M., Santos, C. T., Bielova, N., &amp; Mildner, T. (2024). An ontology of dark patterns knowledge: Foundations, definitions, and a pathway for shared knowledge-building. In <i>Proceedings of the CHI Conference on Human Factors in Computing Systems</i> (pp. <span class="nowrap">1–22</span>). Association for Computing Machinery. <a class="refs__doi" href="https://doi.org/10.1145/3613904.3642436" target="_blank" rel="noopener">https://doi.org/10.1145/3613904.3642436</a></li>
       <li class="refs__item">Helberger, N., Sax, M., Strycharz, J., &amp; Micklitz, H.-W. (2022). Choice architectures in the digital economy: Towards a new understanding of digital vulnerability. <i>Journal of Consumer Policy, 45</i>(2), <span class="nowrap">175–200</span>. <a class="refs__doi" href="https://doi.org/10.1007/s10603-021-09500-5" target="_blank" rel="noopener">https://doi.org/10.1007/s10603-021-09500-5</a></li>
+      <li class="refs__item">Huang, Y. (2022). Tied goods and consumer switching costs. <i>Marketing Science, 41</i>(1), <span class="nowrap">93–114</span>. <a class="refs__doi" href="https://doi.org/10.1287/mksc.2021.1312" target="_blank" rel="noopener">https://doi.org/10.1287/mksc.2021.1312</a></li>
     </ul>
     <aside class="slide__notes"></aside>
   </section>
 
-  <section class="slide" id="slide-13" aria-label="Slide 13 of 15">
+  <section class="slide" id="slide-17" aria-label="Slide 17 of 19">
     <span class="slide__watermark" aria-hidden="true">R3</span>
     <header class="slide__header anim d-1">
       <h2 class="slide__title">References (3 of 5)</h2>
-      <span class="pill pill--accent" aria-hidden="true">Citations 11–15</span>
+      <span class="pill pill--accent" aria-hidden="true">Citations 13–18</span>
     </header>
     <ul class="refs anim d-2">
-      <li class="refs__item">Huang, Y. (2022). Tied goods and consumer switching costs. <i>Marketing Science, 41</i>(1), <span class="nowrap">93–114</span>. <a class="refs__doi" href="https://doi.org/10.1287/mksc.2021.1312" target="_blank" rel="noopener">https://doi.org/10.1287/mksc.2021.1312</a></li>
+      <li class="refs__item">JetBrains. (2026, August 21). <i>What is a perpetual fallback license, and how do I use one?</i> JetBrains Sales Support. <a class="refs__doi" href="https://sales.jetbrains.com/hc/articles/207240845" target="_blank" rel="noopener">https://sales.jetbrains.com/hc/articles/207240845</a></li>
+      <li class="refs__item">Jones Day. (2026, May). <i>FTC revives click-to-cancel rule: New risks for subscription businesses</i>. <a class="refs__doi" href="https://www.jonesday.com/en/insights/2026/05/ftc-revives-clicktocancel-rule-new-risks-for-subscription-businesses" target="_blank" rel="noopener">https://www.jonesday.com/en/insights/2026/05/ftc-revives-clicktocancel-rule-new-risks-for-subscription-businesses</a></li>
       <li class="refs__item">Lindström, C. W. J., Maleki Vishkaei, B., &amp; De Giovanni, P. (2024). Subscription-based business models in the context of tech firms: Theory and applications. <i>International Journal of Industrial Engineering and Operations Management, 6</i>(3), <span class="nowrap">256–274</span>. <a class="refs__doi" href="https://doi.org/10.1108/IJIEOM-06-2023-0054" target="_blank" rel="noopener">https://doi.org/10.1108/IJIEOM-06-2023-0054</a></li>
       <li class="refs__item">Mardon, R., Denegri-Knott, J., &amp; Molesworth, M. (2023). “Kind of mine, kind of not”: Digital possessions and affordance misalignment. <i>Journal of Consumer Research, 50</i>(2), <span class="nowrap">255–281</span>. <a class="refs__doi" href="https://doi.org/10.1093/jcr/ucac057" target="_blank" rel="noopener">https://doi.org/10.1093/jcr/ucac057</a></li>
-      <li class="refs__item">Microsoft. (n.d.). <i>What happens when your Microsoft 365 subscription expires</i>. Retrieved November 10, 2026, from <a class="refs__doi" href="https://support.microsoft.com/help/2eb89f06-bd1c-4f57-9269-f1cbab894341" target="_blank" rel="noopener">https://support.microsoft.com/help/2eb89f06-bd1c-4f57-9269-f1cbab894341</a></li>
-      <li class="refs__item">Miller, K. M., Sahni, N. S., &amp; Strulov-Shlain, A. (2023). <i>Sophisticated consumers with inertia: Long-term implications from a large-scale field experiment</i> (Research Paper No. 4077). Stanford Graduate School of Business. <a class="refs__doi" href="https://ideas.repec.org/p/ecl/stabus/4077.html" target="_blank" rel="noopener">https://ideas.repec.org/p/ecl/stabus/4077.html</a></li>
+      <li class="refs__item">Microsoft. (n.d.-a). <i>Compare Microsoft 365 plans &amp; pricing (formerly Office 365)</i>. Retrieved December 1, 2026, from <a class="refs__doi" href="https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products" target="_blank" rel="noopener">https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products</a></li>
+      <li class="refs__item">Microsoft. (n.d.-b). <i>What happens when your Microsoft 365 subscription expires</i>. Retrieved November 10, 2026, from <a class="refs__doi" href="https://support.microsoft.com/help/2eb89f06-bd1c-4f57-9269-f1cbab894341" target="_blank" rel="noopener">https://support.microsoft.com/help/2eb89f06-bd1c-4f57-9269-f1cbab894341</a></li>
     </ul>
     <aside class="slide__notes"></aside>
   </section>
 
-  <section class="slide" id="slide-14" aria-label="Slide 14 of 15">
+  <section class="slide" id="slide-18" aria-label="Slide 18 of 19">
     <span class="slide__watermark" aria-hidden="true">R4</span>
     <header class="slide__header anim d-1">
       <h2 class="slide__title">References (4 of 5)</h2>
-      <span class="pill pill--accent" aria-hidden="true">Citations 16–20</span>
+      <span class="pill pill--accent" aria-hidden="true">Citations 19–24</span>
     </header>
     <ul class="refs anim d-2">
+      <li class="refs__item">Miller, K. M., Sahni, N. S., &amp; Strulov-Shlain, A. (2023). <i>Sophisticated consumers with inertia: Long-term implications from a large-scale field experiment</i> (Research Paper No. 4077). Stanford Graduate School of Business. <a class="refs__doi" href="https://ideas.repec.org/p/ecl/stabus/4077.html" target="_blank" rel="noopener">https://ideas.repec.org/p/ecl/stabus/4077.html</a></li>
       <li class="refs__item">Morozov, E. (2022). Critique of techno-feudal reason. <i>New Left Review</i>, (133/134), <span class="nowrap">89–126</span>. <a class="refs__doi" href="https://newleftreview.org/issues/ii133/articles/evgeny-morozov-critique-of-techno-feudal-reason" target="_blank" rel="noopener">https://newleftreview.org/issues/ii133/articles/evgeny-morozov-critique-of-techno-feudal-reason</a></li>
       <li class="refs__item">Peck, J., &amp; Luangrath, A. W. (2023). A review and future avenues for psychological ownership in consumer research. <i>Consumer Psychology Review, 6</i>(1), <span class="nowrap">52–74</span>. <a class="refs__doi" href="https://doi.org/10.1002/arcp.1084" target="_blank" rel="noopener">https://doi.org/10.1002/arcp.1084</a></li>
       <li class="refs__item">Perzanowski, A. (2022). <i>The right to repair: Reclaiming the things we own</i>. Cambridge University Press. <a class="refs__doi" href="https://doi.org/10.1017/9781108946926" target="_blank" rel="noopener">https://doi.org/10.1017/9781108946926</a></li>
@@ -1909,11 +2349,11 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     <aside class="slide__notes"></aside>
   </section>
 
-  <section class="slide" id="slide-15" aria-label="Slide 15 of 15">
+  <section class="slide" id="slide-19" aria-label="Slide 19 of 19">
     <span class="slide__watermark" aria-hidden="true">R5</span>
     <header class="slide__header anim d-1">
       <h2 class="slide__title">References (5 of 5)</h2>
-      <span class="pill pill--accent" aria-hidden="true">Citations 21–25</span>
+      <span class="pill pill--accent" aria-hidden="true">Citations 25–29</span>
     </header>
     <ul class="refs anim d-2">
       <li class="refs__item">Sheil, A., Acar, G., Schraffenberger, H., Gellert, R., &amp; Malone, D. (2024). Staying at the roach motel: Cross-country analysis of manipulative subscription and cancellation flows. In <i>Proceedings of the CHI Conference on Human Factors in Computing Systems</i> (pp. <span class="nowrap">1–24</span>). Association for Computing Machinery. <a class="refs__doi" href="https://doi.org/10.1145/3613904.3642881" target="_blank" rel="noopener">https://doi.org/10.1145/3613904.3642881</a></li>
@@ -1931,7 +2371,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
       <button type="button" class="chrome__btn" id="btn-prev">Previous</button>
       <button type="button" class="chrome__btn" id="btn-next">Next</button>
     </span>
-    <span class="chrome__count" id="counter">1 / 15</span>
+    <span class="chrome__count" id="counter">1 / 19</span>
   </footer>
 </main>
 
@@ -2003,6 +2443,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
       else slides[i].removeAttribute('data-step');
     }
     counter.textContent = (current + 1) + ' / ' + total;
+    stage.setAttribute('data-slide', String(current + 1));
     chromeTitle.classList.toggle('is-off', current === 0);
     progress.style.width = ((current + 1) / total * 100).toFixed(2) + '%';
     live.textContent = 'Slide ' + (current + 1) + ' of ' + total + ': ' + titleOf(slides[current]);
